@@ -12,11 +12,14 @@ export const DEFAULT_PAYSTACK_PUBLIC_KEY = 'pk_live_061281017e8c9b227aabb92de26d
 export const ENOCH_ADMIN_PIN = '4477';
 export const STANDARD_SEAT_PRICE = 150;
 
+// Use Vite's base URL so images also load on the GitHub Pages project path.
+const BASE_URL = import.meta.env.BASE_URL;
+
 export const NSAWAM_IMAGES = {
-  heroTownship: '/src/assets/images/nsawam_township_hero_1796735730367.jpg',
-  lorryStation: '/src/assets/images/nsawam_lorry_station_1796735730085.jpg',
-  townCenter: '/src/assets/images/nsawam_town_center_1796735731119.jpg',
-  hillsHighway: '/src/assets/images/nsawam_hills_highway_1796735730960.jpg',
+  heroTownship: `${BASE_URL}src/assets/images/nsawam_township_hero_1796735730367.jpg`,
+  lorryStation: `${BASE_URL}src/assets/images/nsawam_lorry_station_1796735730085.jpg`,
+  townCenter: `${BASE_URL}src/assets/images/nsawam_town_center_1796735731119.jpg`,
+  hillsHighway: `${BASE_URL}src/assets/images/nsawam_hills_highway_1796735730960.jpg`,
 } as const;
 
 export const SAMPLE_TICKET: Booking = {
