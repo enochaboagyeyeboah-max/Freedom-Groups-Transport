@@ -6,12 +6,14 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project from /Freedom-Groups-Transport/.
+    // Keep the root path for local development and other hosting platforms.
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/Freedom-Groups-Transport/' : '/',
     plugins: [
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // "/src/assets/images/..." (e.g. generated image output) still resolve.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
