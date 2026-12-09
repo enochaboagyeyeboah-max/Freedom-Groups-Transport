@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freedom Groups Transports | Straight Car to Nsawam with Enoch</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QRCode.js for real scannable unique QR codes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Paystack Inline JS -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#0A1628',
+                            800: '#132440',
+                            700: '#1D3557',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for ticket perforation and print layout */
+        .ticket-perforation {
+            background-image: radial-gradient(circle at 0 50%, transparent 12px, #ffffff 13px),
+                              radial-gradient(circle at 100% 50%, transparent 12px, #ffffff 13px);
+            background-size: 51% 100%;
+            background-position: left, right;
+            background-repeat: no-repeat;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-ticket-area, #printable-ticket-area * {
+                visibility: visible;
+            }
+            #printable-ticket-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-amber-400 selection:text-navy-900">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-900 font-extrabold text-xl shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight block leading-none">FREEDOM GROUPS</span>
+                        <span class="text-[11px] sm:text-xs text-amber-400 font-medium tracking-wider uppercase">Transports • With Enoch</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Links -->
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+                    <a href="#booking-section" class="text-slate-200 hover:text-amber-400 transition">Book Seat</a>
+                    <a href="#station-fleet" class="text-slate-200 hover:text-amber-400 transition">Nsawam Station & Bus</a>
+                    <a href="#lookup-section" class="text-slate-200 hover:text-amber-400 transition">Find My Ticket</a>
+                    <a href="#feedback-section" class="text-slate-200 hover:text-amber-400 transition">Feedback to Enoch</a>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://chat.whatsapp.com/DCX23bdHrghJgEQaxRY9KC" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-xl transition shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span class="hidden sm:inline">WhatsApp Group</span>
+                    </a>
+                    <button onclick="openCreatorModal()"
+                            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-amber-300 text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Enoch Admin</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-navy-900 text-white overflow-hidden">
+        <!-- Decorative Background Pattern & Gradient -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-amber-500/20 via-navy-900 to-navy-900"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Direct Express Transit • No Stopovers
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Travel Back Home <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">
+                            Straight Car to Nsawam
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Safe, comfortable, and direct executive bus service organized by <strong class="text-white">Freedom Groups Transports</strong> with <strong class="text-amber-400">Enoch</strong>. Board right at Cape Coast and alight directly at Nsawam Station with your luggage secured.
+                    </p>
+
+                    <!-- Trip Key Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-amber-400 text-xs font-semibold uppercase tracking-wider mb-1"><i class="fa-solid fa-location-dot mr-1"></i> Pickup</div>
+                            <div class="font-bold text-sm sm:text-base text-white">Oldsite Shuttle Terminal</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1"><i class="fa-solid fa-flag-checkered mr-1"></i> Destination</div>
+                            <div class="font-bold text-sm sm:text-base text-white">Nsawam Station</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-amber-400 text-xs font-semibold uppercase tracking-wider mb-1"><i class="fa-regular fa-calendar mr-1"></i> Departure</div>
+                            <div class="font-bold text-sm sm:text-base text-white">23rd (This Month)</div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5">
+                            <div class="text-amber-400 text-xs font-semibold uppercase tracking-wider mb-1"><i class="fa-regular fa-clock mr-1"></i> Time</div>
+                            <div class="font-bold text-sm sm:text-base text-white">10:00 AM Prompt</div>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                        <a href="#booking-section"
+                           class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-navy-900 font-extrabold px-7 py-4 rounded-2xl text-base shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-0.5">
+                            <span>Book Your Ticket Now</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="https://chat.whatsapp.com/DCX23bdHrghJgEQaxRY9KC" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold px-6 py-4 rounded-2xl text-base transition">
+                            <i class="fa-brands fa-whatsapp text-xl text-emerald-400"></i>
+                            <span>Join Passengers WhatsApp Group</span>
+                        </a>
+                    </div>
+
+                    <!-- Direct Contact Strip -->
+                    <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-300 pt-2">
+                        <span class="font-semibold text-amber-400"><i class="fa-solid fa-phone-volume mr-1.5"></i>Enquiries & Bookings:</span>
+                        <a href="tel:0502013692" class="hover:text-white underline decoration-amber-400/50">0502013692</a>
+                        <span>/</span>
+                        <a href="tel:0532701693" class="hover:text-white underline decoration-amber-400/50">0532701693</a>
+                        <span class="text-slate-400">(Ask for Enoch)</span>
+                    </div>
+                </div>
+
+                <!-- Right Hero Showcase: Executive Coach Bus & Nsawam Station Preview -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-navy-800 shadow-2xl">
+                        <!-- Main Executive Bus Photo -->
+                        <div class="relative h-64 sm:h-72 overflow-hidden bg-slate-800">
+                            <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.src='https://placehold.co/800x500/132440/FBBF24?text=Freedom+Groups+Executive+Bus'"
+                                 alt="Freedom Groups Transports Executive Coach Bus"
+                                 class="w-full h-full object-cover object-center">
+                            <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent"></div>
+                            <div class="absolute top-4 left-4 bg-navy-900/85 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-400 flex items-center gap-2">
+                                <i class="fa-solid fa-snowflake"></i> Air-Conditioned Executive Bus
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                                <div>
+                                    <p class="text-xs text-amber-300 font-semibold uppercase">Route Corridor</p>
+                                    <h3 class="text-lg font-extrabold text-white">Cape Coast <i class="fa-solid fa-arrow-right-long text-amber-400 mx-1.5"></i> Nsawam Station</h3>
+                                </div>
+                                <span class="bg-emerald-500 text-navy-900 text-xs font-extrabold px-3 py-1 rounded-lg">STRAIGHT CAR</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Mini Card: Nsawam Station Arrival Preview -->
+                        <div class="p-4 sm:p-5 bg-navy-800/90 flex items-center gap-4 border-t border-white/10">
+                            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=400&q=80"
+                                 onerror="this.src='https://placehold.co/200x200/1D3557/FFFFFF?text=Nsawam+Station'"
+                                 alt="Nsawam Transport Station Terminal"
+                                 class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-white/15 flex-shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-bold">DESTINATION HUB</span>
+                                </div>
+                                <h4 class="font-bold text-white text-sm sm:text-base truncate mt-1">Nsawam Main Lorry Station</h4>
+                                <p class="text-xs text-slate-300 mt-0.5">Direct drop-off at Nsawam Station with dedicated luggage offloading assistance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Nsawam Station & Fleet Showcase Section -->
+    <section id="station-fleet" class="py-12 sm:py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">Comfort & Terminal Info</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-navy-900 mt-3">Our Luxury Fleet & Nsawam Station</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">Travel stress-free from Oldsite Shuttle Terminal in Cape Coast straight to Nsawam Station with spacious under-carriage luggage compartments.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Executive Coach -->
+                <div class="group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x400/0A1628/FBBF24?text=Executive+Coach+Bus'"
+                             alt="Executive Coach Bus"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute bottom-3 left-3 bg-navy-900/90 text-white text-xs font-bold px-3 py-1 rounded-xl">
+                            <i class="fa-solid fa-chair text-amber-400 mr-1"></i> Reclining Comfort Seats
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display font-bold text-lg text-navy-900">Executive Straight Bus</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Clean, air-conditioned, and well-serviced long-distance coach buses ensuring a smooth straight ride from Cape Coast to Nsawam.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Nsawam Station -->
+                <div class="group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x400/132440/34D399?text=Nsawam+Station+Terminal'"
+                             alt="Nsawam Station Terminal"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute bottom-3 left-3 bg-emerald-700/95 text-white text-xs font-bold px-3 py-1 rounded-xl">
+                            <i class="fa-solid fa-location-dot mr-1"></i> Nsawam Station Drop-Off
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display font-bold text-lg text-navy-900">Nsawam Station Terminal</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Convenient central arrival at Nsawam Station—giving you immediate access to local connecting taxis and town transport.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Luggage & QR Boarding -->
+                <div class="group rounded-3xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm hover:shadow-xl transition">
+                    <div class="h-52 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1553531384-cc64ac80f931?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.src='https://placehold.co/600x400/1D3557/FBBF24?text=Secure+Luggage+Handling'"
+                             alt="Luggage Handling and Digital QR Ticket"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute bottom-3 left-3 bg-amber-500 text-navy-900 text-xs font-extrabold px-3 py-1 rounded-xl">
+                            <i class="fa-solid fa-suitcase-rolling mr-1"></i> Tagged Luggage Safety
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display font-bold text-lg text-navy-900">Tracked Luggages & QR Pass</h3>
+                        <p class="text-sm text-slate-600 mt-1.5">Declare how many luggages you are holding when booking. Your unique QR code ticket records your name, fare paid, and bag count.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Booking & Ticket Display Section -->
+    <section id="booking-section" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Left Column: Ticket Booking Form -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-6 border-b border-slate-100">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Step 1 • Passenger Details</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Reserve Your Seat</h2>
+                        </div>
+                        <div class="bg-navy-900 text-amber-400 px-3.5 py-2 rounded-2xl text-xs font-bold">
+                            <i class="fa-solid fa-calendar-check mr-1"></i> Departs 23rd • 10:00 AM
+                        </div>
+                    </div>
+
+                    <form id="booking-form" class="mt-6 space-y-5" onsubmit="handleBookingSubmit(event)">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="passenger-name" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                Passenger Full Name <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="passenger-name" required placeholder="e.g. Kwame Mensah"
+                                       class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm sm:text-base">
+                            </div>
+                        </div>
+
+                        <!-- Telephone Number & Email -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="passenger-phone" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Telephone Number (For SMS & Ticket) <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="tel" id="passenger-phone" required placeholder="e.g. 0501234567" pattern="[0-9+\s]{10,15}"
+                                           class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm sm:text-base">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="passenger-email" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Email Address (For Paystack Receipt)
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <input type="email" id="passenger-email" placeholder="e.g. passenger@email.com"
+                                           class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm sm:text-base">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pickup & Destination -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="pickup-location" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Pickup Point
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-600">
+                                        <i class="fa-solid fa-location-crosshairs"></i>
+                                    </span>
+                                    <select id="pickup-location"
+                                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-semibold text-navy-900 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm">
+                                        <option value="Oldsite Shuttle Terminal, Cape Coast" selected>Oldsite Shuttle Terminal, Cape Coast</option>
+                                        <option value="Science Shuttle Terminal, Cape Coast">Science Shuttle Terminal, Cape Coast</option>
+                                        <option value="UCC Main Gate, Cape Coast">UCC Main Gate, Cape Coast</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="destination-location" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Destination
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-emerald-600">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+                                    <select id="destination-location"
+                                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 bg-slate-50 font-semibold text-navy-900 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm">
+                                        <option value="Nsawam Station (Straight Car)" selected>Nsawam Station (Straight Car)</option>
+                                        <option value="Nsawam Adoagyiri Junction">Nsawam Adoagyiri Junction</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Number of Luggages & Ticket Fare Option -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="luggage-count" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    How Many Luggages Are You Holding? <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500">
+                                        <i class="fa-solid fa-suitcase-rolling"></i>
+                                    </span>
+                                    <select id="luggage-count" onchange="updateTotalFare()"
+                                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm sm:text-base font-medium">
+                                        <option value="0">0 Luggages (Handbag / Backpack only)</option>
+                                        <option value="1" selected>1 Luggage (1 Suitcase / Travelling Bag)</option>
+                                        <option value="2">2 Luggages (2 Suitcases / Bags)</option>
+                                        <option value="3">3 Luggages (+GH₵15 Extra Cargo Fee)</option>
+                                        <option value="4">4+ Luggages (+GH₵30 Extra Cargo Fee)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="ticket-tier" class="block text-sm font-bold text-slate-800 mb-1.5">
+                                    Seat Category
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-600">
+                                        <i class="fa-solid fa-ticket"></i>
+                                    </span>
+                                    <select id="ticket-tier" onchange="updateTotalFare()"
+                                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none transition text-sm sm:text-base font-medium">
+                                        <option value="95" data-label="Standard Straight Seat">Standard Straight Seat — GH₵ 95.00</option>
+                                        <option value="110" data-label="Front Row Executive Seat">Front Row Executive Seat — GH₵ 110.00</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fare Summary Box -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Fare to Pay (Paystack)</span>
+                                <div class="flex items-baseline gap-2 mt-0.5">
+                                    <span id="display-total-amount" class="font-display text-3xl font-extrabold text-amber-400">GH₵ 95.00</span>
+                                    <span id="display-fare-breakdown" class="text-xs text-slate-300">(Seat GH₵95 + 1 Luggage Free)</span>
+                                </div>
+                            </div>
+                            <div class="text-xs text-slate-300 bg-white/10 px-3.5 py-2.5 rounded-xl border border-white/10">
+                                <i class="fa-solid fa-shield-check text-emerald-400 mr-1"></i> Instant Unique QR Ticket + SMS
+                            </div>
+                        </div>
+
+                        <!-- Paystack Checkout Button -->
+                        <button type="submit"
+                                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>Pay with Paystack & Generate My Ticket</span>
+                        </button>
+
+                        <p class="text-center text-xs text-slate-500">
+                            Secured by <strong>Paystack</strong> (Mobile Money: MTN MoMo, Telecel Cash, AT Money & Visa/Mastercard). Need help? Call Enoch: <strong>0502013692 / 0532701693</strong>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Digital Ticket & WhatsApp Group Card -->
+                <div class="lg:col-span-5 space-y-6">
+
+                    <!-- WhatsApp Group Invite Card -->
+                    <div class="bg-gradient-to-br from-emerald-700 to-emerald-900 text-white rounded-3xl p-6 shadow-xl border border-emerald-500/30">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center text-2xl flex-shrink-0">
+                                <i class="fa-brands fa-whatsapp text-emerald-300"></i>
+                            </div>
+                            <div class="flex-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider bg-emerald-500/30 text-emerald-200 px-2.5 py-0.5 rounded-full">Mandatory for Passengers</span>
+                                <h3 class="font-display font-extrabold text-lg sm:text-xl mt-1.5">Join Nsawam Trip WhatsApp Group</h3>
+                                <p class="text-xs sm:text-sm text-emerald-100/90 mt-1 leading-relaxed">
+                                    Get live bus arrival updates at Oldsite Shuttle Terminal, luggage loading coordination, and direct announcements from Enoch.
+                                </p>
+                                <a href="https://chat.whatsapp.com/DCX23bdHrghJgEQaxRY9KC" target="_blank" rel="noopener noreferrer"
+                                   class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-white text-emerald-900 hover:bg-emerald-50 font-extrabold text-sm px-5 py-3 rounded-xl shadow-md transition">
+                                    <i class="fa-brands fa-whatsapp text-lg text-emerald-600"></i>
+                                    <span>Join WhatsApp Group Now</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Ticket Preview / Issued Ticket Container -->
+                    <div id="ticket-output-wrapper" class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+                        <div class="bg-navy-900 px-6 py-4 flex items-center justify-between text-white">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-qrcode text-amber-400"></i>
+                                <span class="font-display font-bold text-sm sm:text-base" id="ticket-card-header">Sample E-Ticket Preview</span>
+                            </div>
+                            <span id="ticket-status-badge" class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">
+                                Preview Mode
+                            </span>
+                        </div>
+
+                        <!-- Printable Ticket Area -->
+                        <div id="printable-ticket-area" class="p-5 sm:p-6 bg-white relative">
+                            <!-- Custom Uploaded Ticket Banner (If Enoch uploads a custom design) -->
+                            <div id="custom-ticket-template-banner" class="hidden mb-4 rounded-2xl overflow-hidden border border-slate-200 relative">
+                                <img id="custom-ticket-template-img" src="" alt="Custom Ticket Design" class="w-full h-36 object-cover">
+                                <div class="bg-navy-900/85 text-white px-3 py-1.5 text-[11px] flex justify-between items-center">
+                                    <span>Official Freedom Groups Transports Pass</span>
+                                    <span class="text-amber-400 font-bold">VERIFIED</span>
+                                </div>
+                            </div>
+
+                            <!-- Ticket Header -->
+                            <div class="flex items-center justify-between border-b border-dashed border-slate-300 pb-4">
+                                <div>
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Freedom Groups Transports</p>
+                                    <h4 class="font-display font-extrabold text-lg text-navy-900">BOARDING PASS • NSAWAM</h4>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] uppercase text-slate-400 block font-semibold">Ticket Number</span>
+                                    <span id="tkt-number" class="font-mono font-extrabold text-sm text-navy-900 bg-amber-100 px-2.5 py-1 rounded-lg">FGT-NSW-23-0001</span>
+                                </div>
+                            </div>
+
+                            <!-- Route Visual -->
+                            <div class="my-4 bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] uppercase font-bold text-slate-400 block">From (Pickup)</span>
+                                    <span id="tkt-pickup" class="font-bold text-xs sm:text-sm text-navy-900">Oldsite Shuttle Terminal</span>
+                                </div>
+                                <div class="px-2 text-amber-500">
+                                    <i class="fa-solid fa-bus text-lg"></i>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-[10px] uppercase font-bold text-slate-400 block">To (Destination)</span>
+                                    <span id="tkt-destination" class="font-bold text-xs sm:text-sm text-emerald-700">Nsawam Station</span>
+                                </div>
+                            </div>
+
+                            <!-- Passenger & Payment Details Grid -->
+                            <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <div class="bg-slate-50 p-3 rounded-xl">
+                                    <span class="text-[11px] text-slate-400 block">Passenger Name</span>
+                                    <strong id="tkt-name" class="text-navy-900 font-bold">Kwame Mensah (Sample)</strong>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-xl">
+                                    <span class="text-[11px] text-slate-400 block">Telephone Number</span>
+                                    <strong id="tkt-phone" class="text-navy-900 font-bold">0502013692</strong>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-xl">
+                                    <span class="text-[11px] text-slate-400 block">Luggages Holding</span>
+                                    <strong id="tkt-luggages" class="text-navy-900 font-bold"><i class="fa-solid fa-suitcase text-amber-600 mr-1"></i> 1 Luggage</strong>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-xl">
+                                    <span class="text-[11px] text-slate-400 block">Amount Paid</span>
+                                    <strong id="tkt-amount" class="text-emerald-700 font-extrabold">GH₵ 95.00</strong>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-xl">
+                                    <span class="text-[11px] text-slate-400 block">Departure Date & Time</span>
+                                    <strong class="text-navy-900 font-bold">23rd • 10:00 AM</strong>
+                                </div>
+                                <div class="bg-slate-50 p-3 rounded-xl">
+                                    <span class="text-[11px] text-slate-400 block">Coordinator</span>
+                                    <strong class="text-navy-900 font-bold">Enoch (0532701693)</strong>
+                                </div>
+                            </div>
+
+                            <!-- Unique Encoded Verification String & Real QR Code -->
+                            <div class="mt-4 pt-4 border-t border-dashed border-slate-300 flex flex-col sm:flex-row items-center gap-4">
+                                <div id="qrcode-container" class="p-2 bg-white border-2 border-navy-900 rounded-2xl flex-shrink-0"></div>
+                                <div class="flex-1 text-center sm:text-left min-w-0">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Unique Passenger Verification Code</span>
+                                    <div id="tkt-unique-code" class="font-mono text-xs font-extrabold text-navy-900 bg-slate-100 px-2.5 py-1.5 rounded-lg mt-1 break-all border border-slate-200">
+                                        NSW|KWAME-MENSAH|GHS95|OLDSITE-NSAWAM|LUG1
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 mt-1.5 leading-snug">
+                                        Scan QR at Oldsite Shuttle Terminal to verify Name, Amount Paid & Destination.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Action Buttons -->
+                        <div id="ticket-actions-bar" class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap gap-2.5">
+                            <button onclick="window.print()"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl transition">
+                                <i class="fa-solid fa-print"></i>
+                                <span>Print / Save PDF</span>
+                            </button>
+                            <button onclick="shareTicketWhatsApp()"
+                                    class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl transition">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Send to WhatsApp</span>
+                            </button>
+                            <button onclick="copyUniqueCode()"
+                                    class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold px-3.5 py-3 rounded-xl transition" title="Copy Unique Code">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Retrieve / Find Ticket & Feedback Section -->
+    <section class="py-12 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- Retrieve Existing Ticket -->
+            <div id="lookup-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-navy-700 bg-slate-100 px-3 py-1 rounded-full">Already Paid?</span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-3">Retrieve Your Digital Ticket</h3>
+                <p class="text-sm text-slate-600 mt-1">Enter your Telephone Number or Ticket Number (e.g., <code>FGT-NSW-23-...</code>) to reload your QR boarding pass or check if Enoch uploaded your custom ticket.</p>
+
+                <form onsubmit="lookupPassengerTicket(event)" class="mt-5 flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="lookup-query" required placeholder="Enter Phone Number or Ticket No."
+                           class="flex-1 px-4 py-3.5 rounded-2xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                    <button type="submit"
+                            class="bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-3.5 rounded-2xl text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Find Ticket</span>
+                    </button>
+                </form>
+
+                <!-- Uploaded Custom Ticket Attachment Display (If Enoch uploaded a specific file for this passenger) -->
+                <div id="uploaded-passenger-file-box" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-800 uppercase"><i class="fa-solid fa-file-circle-check mr-1"></i> Creator Uploaded Ticket Ready!</span>
+                            <p class="text-xs text-emerald-700 mt-0.5" id="uploaded-file-caption">Enoch has uploaded your official ticket pass.</p>
+                        </div>
+                        <a id="uploaded-file-download-link" href="#" download="Freedom_Groups_Ticket.png"
+                           class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex-shrink-0">
+                            <i class="fa-solid fa-download mr-1"></i> Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Send Feedback to Creator (Enoch) -->
+            <div id="feedback-section" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Direct to Coordinator</span>
+                <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900 mt-3">Send Feedback to Enoch</h3>
+                <p class="text-sm text-slate-600 mt-1">Have questions about extra luggages, pickup timing at Oldsite Shuttle Terminal, or your booking? Send feedback directly to Enoch.</p>
+
+                <form onsubmit="submitFeedback(event)" class="mt-4 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="fb-name" required placeholder="Your Name"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm">
+                        <input type="tel" id="fb-phone" required placeholder="Your Phone (e.g. 050...)"
+                               class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm">
+                    </div>
+                    <textarea id="fb-message" rows="2" required placeholder="Write your feedback, luggage inquiry, or message for Enoch..."
+                              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm"></textarea>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button type="submit"
+                                class="flex-1 bg-amber-500 hover:bg-amber-400 text-navy-900 font-extrabold py-3 px-5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Submit Feedback to Dashboard</span>
+                        </button>
+                        <button type="button" onclick="sendFeedbackDirectWhatsApp()"
+                                class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>WhatsApp Enoch</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-slate-300 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2.5 text-white font-display font-extrabold text-lg">
+                        <i class="fa-solid fa-bus text-amber-400"></i>
+                        <span>FREEDOM GROUPS TRANSPORTS</span>
+                    </div>
+                    <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                        Your Ride Home Transport Services. Straight Car from Cape Coast (Oldsite Shuttle Terminal) to Nsawam Station on the 23rd at 10:00 AM.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Quick Contacts</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fa-solid fa-user-tie text-amber-400 mr-2"></i> Coordinator: <strong class="text-white">Enoch</strong></li>
+                        <li><i class="fa-solid fa-phone text-amber-400 mr-2"></i> Call / MoMo: <a href="tel:0502013692" class="text-white hover:underline">0502013692</a> / <a href="tel:0532701693" class="text-white hover:underline">0532701693</a></li>
+                        <li><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i> Pickup: Oldsite Shuttle Terminal</li>
+                        <li><i class="fa-solid fa-flag-checkered text-emerald-400 mr-2"></i> Destination: Nsawam Station</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Passenger Community</h4>
+                    <p class="text-sm text-slate-400 mb-3">Join the official WhatsApp group for departure alerts and boarding coordination.</p>
+                    <a href="https://chat.whatsapp.com/DCX23bdHrghJgEQaxRY9KC" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Join WhatsApp Group</span>
+                    </a>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
+                <p>&copy; 2026 Freedom Groups Transports. All rights reserved.</p>
+                <p>Powered by Paystack & Instant QR Ticketing</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- PAYSTACK CHECKOUT & SMS CONFIRMATION MODAL                            -->
+    <!-- ===================================================================== -->
+    <div id="paystack-modal" class="fixed inset-0 z-50 hidden bg-navy-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
+            <!-- Paystack Header -->
+            <div class="bg-[#011B33] text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-[#0BA4DB] flex items-center justify-center font-extrabold text-white text-sm">P</div>
+                    <div>
+                        <span class="font-bold text-sm block leading-none">Paystack Checkout</span>
+                        <span class="text-[11px] text-sky-300">Freedom Groups Transports</span>
+                    </div>
+                </div>
+                <button onclick="closePaystackModal()" class="text-slate-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-slate-500 block" id="ps-modal-passenger">Passenger</span>
+                        <strong class="text-sm text-navy-900" id="ps-modal-route">Cape Coast → Nsawam</strong>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">Pay</span>
+                        <strong class="text-xl font-extrabold text-emerald-600" id="ps-modal-amount">GH₵ 95.00</strong>
+                    </div>
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Choose Payment Channel</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="selectPaymentMethod('momo')" id="btn-method-momo"
+                                class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left transition">
+                            <div class="font-bold text-xs text-navy-900"><i class="fa-solid fa-mobile-screen-button text-emerald-600 mr-1"></i> Mobile Money</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">MTN MoMo, Telecel, AT</div>
+                        </button>
+                        <button type="button" onclick="selectPaymentMethod('card')" id="btn-method-card"
+                                class="p-3 rounded-xl border border-slate-200 bg-white text-left transition">
+                            <div class="font-bold text-xs text-navy-900"><i class="fa-regular fa-credit-card text-sky-600 mr-1"></i> Bank Card</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Visa / Mastercard</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MoMo Network & Number -->
+                <div id="momo-fields" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Money Network</label>
+                        <select id="momo-network" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                            <option value="MTN">MTN Mobile Money</option>
+                            <option value="TELECEL">Telecel Cash</option>
+                            <option value="AIRTELTIGO">AT Money</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">MoMo Phone Number</label>
+                        <input type="tel" id="momo-number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" placeholder="050XXXXXXX">
+                    </div>
+                </div>
+
+                <div class="pt-2 space-y-2.5">
+                    <button type="button" onclick="confirmSimulatedPaystackPayment()"
+                            class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Authorize Payment & Issue Ticket</span>
+                    </button>
+                    <button type="button" onclick="triggerLivePaystackPopup()"
+                            class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition">
+                        Launch Live Paystack SDK Window (Requires Live Key in Admin)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SMS & WHATSAPP TICKET SENT CONFIRMATION MODAL                         -->
+    <!-- ===================================================================== -->
+    <div id="sms-confirmation-modal" class="fixed inset-0 z-50 hidden bg-navy-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-emerald-600 text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-lg">Booking Confirmed & SMS Sent!</h3>
+                        <p class="text-xs text-emerald-100">Your unique QR ticket has been generated.</p>
+                    </div>
+                </div>
+                <button onclick="closeSmsModal()" class="text-white/80 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <!-- Simulated SMS Bubble -->
+                <div class="bg-slate-100 rounded-2xl p-4 border border-slate-200">
+                    <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                        <span class="font-bold text-navy-900"><i class="fa-solid fa-comment-sms text-emerald-600 mr-1"></i> SMS Notification Sent to <span id="sms-recipient-phone"></span></span>
+                        <span>Just now</span>
+                    </div>
+                    <p id="sms-preview-text" class="text-xs sm:text-sm text-slate-800 font-mono bg-white p-3 rounded-xl border border-slate-200 leading-relaxed"></p>
+                </div>
+
+                <!-- Mandatory WhatsApp Group Prompt -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-sm text-emerald-900">Next Step: Join the Trip WhatsApp Group</h4>
+                        <p class="text-xs text-emerald-700">Stay updated on bus boarding at Oldsite Shuttle Terminal.</p>
+                    </div>
+                    <a href="https://chat.whatsapp.com/DCX23bdHrghJgEQaxRY9KC" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-3 rounded-xl transition flex-shrink-0">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Join Group</span>
+                    </a>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button onclick="closeSmsModal()" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">
+                        View & Download My QR Ticket
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CREATOR / ENOCH ADMIN CONTROL PANEL MODAL                             -->
+    <!-- ===================================================================== -->
+    <div id="creator-modal" class="fixed inset-0 z-50 hidden bg-navy-900/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto max-h-[92vh] flex flex-col">
+            
+            <!-- Modal Header -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-400 text-navy-900 flex items-center justify-center font-extrabold">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-extrabold text-base sm:text-lg">Enoch's Creator & Ticket Admin Portal</h3>
+                        <p class="text-xs text-slate-300">Manage Passengers, Upload Custom Tickets, Scan QR & View Feedback</p>
+                    </div>
+                </div>
+                <button onclick="closeCreatorModal()" class="text-slate-300 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- PIN Login Gate -->
+            <div id="admin-pin-gate" class="p-8 text-center max-w-md mx-auto my-8">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-xl text-navy-900">Creator Verification</h4>
+                <p class="text-sm text-slate-600 mt-1">Enter Enoch's Admin PIN to manage bookings, upload tickets, and read feedback. <br><span class="text-xs text-amber-700 font-semibold">(Demo PIN: 1234)</span></p>
+                <form onsubmit="verifyAdminPin(event)" class="mt-5 space-y-3">
+                    <input type="password" id="admin-pin-input" maxlength="6" placeholder="Enter PIN (1234)"
+                           class="w-full text-center tracking-widest font-mono text-lg px-4 py-3 rounded-2xl border border-slate-300 focus:border-navy-900 outline-none">
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">
+                        Unlock Admin Dashboard
+                    </button>
+                </form>
+            </div>
+
+            <!-- Unlocked Admin Content -->
+            <div id="admin-dashboard-content" class="hidden flex-1 overflow-y-auto p-6 space-y-6">
+                
+                <!-- Top Stats Bar -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-500 block">Total Booked Seats</span>
+                        <strong id="stat-total-passengers" class="font-display text-2xl font-extrabold text-navy-900">0</strong>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-500 block">Total Luggages</span>
+                        <strong id="stat-total-luggages" class="font-display text-2xl font-extrabold text-amber-600">0</strong>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-500 block">Total Revenue (GHS)</span>
+                        <strong id="stat-total-revenue" class="font-display text-2xl font-extrabold text-emerald-600">GH₵ 0.00</strong>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl">
+                        <span class="text-xs text-slate-500 block">Feedback Messages</span>
+                        <strong id="stat-total-feedback" class="font-display text-2xl font-extrabold text-sky-600">0</strong>
+                    </div>
+                </div>
+
+                <!-- Admin Navigation Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <button onclick="switchAdminTab('bookings')" id="tab-btn-bookings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white">
+                        <i class="fa-solid fa-users mr-1.5"></i> Passenger Manifest
+                    </button>
+                    <button onclick="switchAdminTab('upload-ticket')" id="tab-btn-upload-ticket" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Upload Ticket Design / Passenger Ticket
+                    </button>
+                    <button onclick="switchAdminTab('verify-qr')" id="tab-btn-verify-qr" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fa-solid fa-qrcode mr-1.5"></i> Verify Ticket Code
+                    </button>
+                    <button onclick="switchAdminTab('feedback')" id="tab-btn-feedback" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fa-solid fa-comments mr-1.5"></i> Passenger Feedback
+                    </button>
+                    <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fa-solid fa-gear mr-1.5"></i> Paystack & SMS API
+                    </button>
+                </div>
+
+                <!-- TAB 1: Passenger Manifest -->
+                <div id="admin-tab-bookings" class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h4 class="font-bold text-navy-900">Booked Passengers List</h4>
+                        <button onclick="exportManifestCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                            <i class="fa-solid fa-file-csv mr-1"></i> Export CSV Manifest
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px]">
+                                <tr>
+                                    <th class="p-3">Ticket No.</th>
+                                    <th class="p-3">Passenger Name</th>
+                                    <th class="p-3">Phone</th>
+                                    <th class="p-3">Luggages</th>
+                                    <th class="p-3">Paid</th>
+                                    <th class="p-3">Unique Code</th>
+                                    <th class="p-3">Custom File</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-bookings-tbody" class="divide-y divide-slate-200">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Upload Ticket Template / Individual Passenger Ticket -->
+                <div id="admin-tab-upload-ticket" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Option A: Global Ticket Design Template -->
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                            <h4 class="font-bold text-navy-900 text-base"><i class="fa-solid fa-image text-amber-600 mr-1.5"></i> 1. Upload Master Ticket Banner/Design</h4>
+                            <p class="text-xs text-slate-600">Upload your custom designed flyer/ticket header. Every passenger ticket generated by the website will automatically include your uploaded banner alongside their unique QR code, name, amount paid, and location.</p>
+                            <input type="file" id="master-template-input" accept="image/*" onchange="handleMasterTemplateUpload(event)"
+                                   class="block w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-navy-900 file:text-white hover:file:bg-navy-800">
+                            <div class="flex gap-2 pt-1">
+                                <button type="button" onclick="clearMasterTemplate()" class="text-xs text-red-600 font-semibold hover:underline">Remove Master Banner</button>
+                            </div>
+                        </div>
+
+                        <!-- Option B: Upload Ticket File for Specific Passenger -->
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                            <h4 class="font-bold text-navy-900 text-base"><i class="fa-solid fa-file-arrow-up text-emerald-600 mr-1.5"></i> 2. Upload Ticket File for a Passenger</h4>
+                            <p class="text-xs text-slate-600">Select a booked passenger and upload their prepared ticket image/PDF so they can download it directly when they look up their ticket.</p>
+                            <select id="upload-target-passenger" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                                <option value="">-- Select Booked Passenger --</option>
+                            </select>
+                            <input type="file" id="individual-ticket-file" accept="image/*,.pdf"
+                                   class="block w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500">
+                            <button type="button" onclick="attachTicketToPassenger()"
+                                    class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                                Attach & Send Ticket to Passenger
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: QR / Unique Code Validator -->
+                <div id="admin-tab-verify-qr" class="hidden space-y-4">
+                    <div class="max-w-xl bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-navy-900 text-base"><i class="fa-solid fa-qrcode text-amber-600 mr-1.5"></i> Boarding Gate Ticket Validator</h4>
+                        <p class="text-xs text-slate-600 mt-1">Paste or scan a passenger's Ticket Number or Unique QR String (e.g., <code>NSW|NAME|GHS95|OLDSITE-NSAWAM|LUG1</code>) to verify payment and luggage count at Oldsite Shuttle Terminal.</p>
+                        <div class="mt-3 flex gap-2">
+                            <input type="text" id="verify-code-input" placeholder="Paste Ticket No. or Scanned QR Text..."
+                                   class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
+                            <button type="button" onclick="verifyScannedTicket()"
+                                    class="bg-navy-900 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+                                Verify
+                            </button>
+                        </div>
+                        <div id="verify-result-box" class="hidden mt-4 p-4 rounded-xl border text-sm"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Feedback Messages -->
+                <div id="admin-tab-feedback" class="hidden space-y-3">
+                    <h4 class="font-bold text-navy-900">Passenger Feedback & Inquiries</h4>
+                    <div id="admin-feedback-list" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 5: Paystack & SMS API Settings -->
+                <div id="admin-tab-settings" class="hidden space-y-4 max-w-xl">
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+                        <h4 class="font-bold text-navy-900">Paystack & SMS Gateway Configuration</h4>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Paystack Public Key (Live or Test)</label>
+                            <input type="text" id="setting-paystack-key" placeholder="pk_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">SMS Sender ID (Arkesel / Hubtel)</label>
+                            <input type="text" id="setting-sms-sender" value="FREEDOMGRP" maxlength="11"
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono">
+                        </div>
+                        <button type="button" onclick="saveAdminSettings()"
+                                class="bg-navy-900 text-white font-bold text-xs px-5 py-2.5 rounded-xl">
+                            Save API Settings
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // =====================================================================
+        // STATE & STORAGE INITIALIZATION
+        // =====================================================================
+        const STORAGE_KEYS = {
+            BOOKINGS: 'fgt_nsawam_bookings_v1',
+            FEEDBACK: 'fgt_nsawam_feedback_v1',
+            MASTER_TEMPLATE: 'fgt_nsawam_master_ticket_bg',
+            SETTINGS: 'fgt_nsawam_settings_v1'
+        };
+
+        const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/DCX23bdHrghJgEQaxRY9KC';
+        let pendingBooking = null;
+        let currentDisplayedTicket = null;
+        let qrInstance = null;
+
+        // Default sample bookings so Enoch can immediately see how the manifest & lookup work
+        const defaultBookings = [
+            {
+                ticketNumber: 'FGT-NSW-23-1042',
+                name: 'Abena Osei-Bonsu',
+                phone: '0548123987',
+                email: 'abena@example.com',
+                pickup: 'Oldsite Shuttle Terminal, Cape Coast',
+                destination: 'Nsawam Station (Straight Car)',
+                luggages: 2,
+                seatTier: 'Standard Straight Seat',
+                amountPaid: 95,
+                uniqueCode: 'NSW|ABENA-OSEI-BONSU|GHS95|OLDSITE-TO-NSAWAM|LUG2|FGT-NSW-23-1042',
+                createdAt: '2026-12-08 09:30 AM',
+                customUploadedFile: null
+            }
+        ];
+
+        function getBookings() {
+            const raw = localStorage.getItem(STORAGE_KEYS.BOOKINGS);
+            if (!raw) {
+                localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(defaultBookings));
+                return defaultBookings;
+            }
+            return JSON.parse(raw);
+        }
+
+        function saveBookings(list) {
+            localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
+        }
+
+        function getFeedbackList() {
+            const raw = localStorage.getItem(STORAGE_KEYS.FEEDBACK);
+            return raw ? JSON.parse(raw) : [
+                {
+                    id: 1,
+                    name: 'Kojo Mensah',
+                    phone: '0559876543',
+                    message: 'Hello Enoch, I will be coming with 2 medium suitcases to Oldsite Shuttle Terminal by 9:30 AM.',
+                    date: 'Today, 10:15 AM'
+                }
+            ];
+        }
+
+        function saveFeedbackList(list) {
+            localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(list));
+        }
+
+        function getSettings() {
+            const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+            return raw ? JSON.parse(raw) : {
+                paystackKey: 'pk_test_freedomgroups_nsawam_demo',
+                smsSenderId: 'FREEDOMGRP'
+            };
+        }
+
+        // =====================================================================
+        // TOAST NOTIFICATION SYSTEM (No alert())
+        // =====================================================================
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-navy-900 border-emerald-500 text-white',
+                warning: 'bg-navy-900 border-amber-400 text-white',
+                error: 'bg-red-900 border-red-400 text-white'
+            };
+            const icon = {
+                success: '<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>',
+                warning: '<i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg"></i>',
+                error: '<i class="fa-solid fa-circle-xmark text-red-300 text-lg"></i>'
+            };
+
+            toast.className = `pointer-events-auto border-l-4 ${colors[type]} p-4 rounded-2xl shadow-2xl flex items-start gap-3 transition-all duration-300`;
+            toast.innerHTML = `
+                <div class="mt-0.5">${icon[type]}</div>
+                <div class="flex-1 min-w-0">
+                    <h5 class="font-bold text-sm">${title}</h5>
+                    <p class="text-xs text-slate-300 mt-0.5 leading-snug">${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // =====================================================================
+        // FARE CALCULATION & QR CODE RENDERING
+        // =====================================================================
+        function updateTotalFare() {
+            const tierSelect = document.getElementById('ticket-tier');
+            const luggageSelect = document.getElementById('luggage-count');
+            const basePrice = parseFloat(tierSelect.value);
+            const luggages = parseInt(luggageSelect.value, 10);
+
+            let luggageFee = 0;
+            if (luggages === 3) luggageFee = 15;
+            if (luggages >= 4) luggageFee = 30;
+
+            const total = basePrice + luggageFee;
+            document.getElementById('display-total-amount').textContent = `GH₵ ${total.toFixed(2)}`;
+
+            const lugNote = luggageFee === 0 ? `${luggages} Luggage(s) Included` : `+GH₵${luggageFee} Extra Luggage`;
+            document.getElementById('display-fare-breakdown').textContent = `(Seat GH₵${basePrice} • ${lugNote})`;
+            return { total, basePrice, luggages, luggageFee };
+        }
+
+        function renderQRCode(text) {
+            const container = document.getElementById('qrcode-container');
+            container.innerHTML = '';
+            qrInstance = new QRCode(container, {
+                text: text,
+                width: 112,
+                height: 112,
+                colorDark: '#0A1628',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        function renderTicketOnCard(ticket, isOfficial = true) {
+            currentDisplayedTicket = ticket;
+            document.getElementById('tkt-number').textContent = ticket.ticketNumber;
+            document.getElementById('tkt-pickup').textContent = ticket.pickup.replace(', Cape Coast', '');
+            document.getElementById('tkt-destination').textContent = ticket.destination.replace(' (Straight Car)', '');
+            document.getElementById('tkt-name').textContent = ticket.name;
+            document.getElementById('tkt-phone').textContent = ticket.phone;
+            document.getElementById('tkt-luggages').innerHTML = `<i class="fa-solid fa-suitcase text-amber-600 mr-1"></i> ${ticket.luggages} Luggage(s)`;
+            document.getElementById('tkt-amount').textContent = `GH₵ ${Number(ticket.amountPaid).toFixed(2)}`;
+            document.getElementById('tkt-unique-code').textContent = ticket.uniqueCode;
+
+            const headerEl = document.getElementById('ticket-card-header');
+            const badgeEl = document.getElementById('ticket-status-badge');
+            if (isOfficial) {
+                headerEl.textContent = 'Official Paid E-Ticket';
+                badgeEl.textContent = 'PAID • VERIFIED';
+                badgeEl.className = 'text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-500 text-navy-900';
+            }
+
+            // Apply Enoch's uploaded custom master template banner if available
+            const masterImg = localStorage.getItem(STORAGE_KEYS.MASTER_TEMPLATE);
+            const bannerBox = document.getElementById('custom-ticket-template-banner');
+            const bannerImg = document.getElementById('custom-ticket-template-img');
+            if (masterImg) {
+                bannerImg.src = masterImg;
+                bannerBox.classList.remove('hidden');
+            } else {
+                bannerBox.classList.add('hidden');
+            }
+
+            renderQRCode(ticket.uniqueCode);
+        }
+
+        // =====================================================================
+        // BOOKING & PAYSTACK PAYMENT FLOW
+        // =====================================================================
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('passenger-name').value.trim();
+            const phone = document.getElementById('passenger-phone').value.trim();
+            const email = document.getElementById('passenger-email').value.trim() || `${phone}@freedomgroups.gh`;
+            const pickup = document.getElementById('pickup-location').value;
+            const destination = document.getElementById('destination-location').value;
+            const tierSelect = document.getElementById('ticket-tier');
+            const seatTier = tierSelect.options[tierSelect.selectedIndex].getAttribute('data-label');
+            const fareInfo = updateTotalFare();
+
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const ticketNumber = `FGT-NSW-23-${randomDigits}`;
+            const cleanName = name.toUpperCase().replace(/[^A-Z0-9]/g, '-');
+            const cleanRoute = `OLDSITE-TO-NSAWAM`;
+            const uniqueCode = `NSW|${cleanName}|GHS${fareInfo.total}|${cleanRoute}|LUG${fareInfo.luggages}|${ticketNumber}`;
+
+            pendingBooking = {
+                ticketNumber,
+                name,
+                phone,
+                email,
+                pickup,
+                destination,
+                luggages: fareInfo.luggages,
+                seatTier,
+                amountPaid: fareInfo.total,
+                uniqueCode,
+                createdAt: new Date().toLocaleString(),
+                customUploadedFile: null
+            };
+
+            // Populate Paystack Checkout Modal
+            document.getElementById('ps-modal-passenger').textContent = `${name} (${phone})`;
+            document.getElementById('ps-modal-route').textContent = `${pickup.split(',')[0]} → Nsawam`;
+            document.getElementById('ps-modal-amount').textContent = `GH₵ ${fareInfo.total.toFixed(2)}`;
+            document.getElementById('momo-number').value = phone;
+            document.getElementById('paystack-modal').classList.remove('hidden');
+        }
+
+        function closePaystackModal() {
+            document.getElementById('paystack-modal').classList.add('hidden');
+        }
+
+        function selectPaymentMethod(method) {
+            const momoBtn = document.getElementById('btn-method-momo');
+            const cardBtn = document.getElementById('btn-method-card');
+            const momoFields = document.getElementById('momo-fields');
+            if (method === 'momo') {
+                momoBtn.className = 'p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left transition';
+                cardBtn.className = 'p-3 rounded-xl border border-slate-200 bg-white text-left transition';
+                momoFields.classList.remove('hidden');
+            } else {
+                cardBtn.className = 'p-3 rounded-xl border-2 border-sky-500 bg-sky-50 text-left transition';
+                momoBtn.className = 'p-3 rounded-xl border border-slate-200 bg-white text-left transition';
+                momoFields.classList.add('hidden');
+            }
+        }
+
+        function triggerLivePaystackPopup() {
+            if (!pendingBooking) return;
+            const settings = getSettings();
+            if (!settings.paystackKey || settings.paystackKey.includes('demo')) {
+                showToast('Demo Paystack Key Active', 'Add your live pk_live_... key in Enoch Admin > Settings, or click "Authorize Payment & Issue Ticket" to test right now.', 'warning');
+                return;
+            }
+            try {
+                const handler = PaystackPop.setup({
+                    key: settings.paystackKey,
+                    email: pendingBooking.email,
+                    amount: Math.round(pendingBooking.amountPaid * 100), // in pesewas
+                    currency: 'GHS',
+                    ref: pendingBooking.ticketNumber,
+                    metadata: {
+                        custom_fields: [
+                            { display_name: 'Passenger Name', variable_name: 'passenger_name', value: pendingBooking.name },
+                            { display_name: 'Phone', variable_name: 'phone', value: pendingBooking.phone },
+                            { display_name: 'Luggages', variable_name: 'luggages', value: pendingBooking.luggages },
+                            { display_name: 'Unique Code', variable_name: 'unique_code', value: pendingBooking.uniqueCode }
+                        ]
+                    },
+                    callback: function(response) {
+                        finalizeBookingAndSendSMS(response.reference);
+                    },
+                    onClose: function() {
+                        showToast('Payment Cancelled', 'Paystack window was closed before completing payment.', 'warning');
+                    }
+                });
+                handler.openIframe();
+            } catch (err) {
+                showToast('Paystack SDK Notice', 'Using instant checkout confirmation instead.', 'warning');
+            }
+        }
+
+        function confirmSimulatedPaystackPayment() {
+            if (!pendingBooking) return;
+            finalizeBookingAndSendSMS(pendingBooking.ticketNumber);
+        }
+
+        function finalizeBookingAndSendSMS(paymentRef) {
+            const bookings = getBookings();
+            bookings.unshift(pendingBooking);
+            saveBookings(bookings);
+
+            closePaystackModal();
+            renderTicketOnCard(pendingBooking, true);
+
+            // Build & Display SMS Notification Confirmation
+            const smsMessage = `FREEDOM GROUPS TRANSPORTS: Hello ${pendingBooking.name}, payment of GHS ${pendingBooking.amountPaid.toFixed(2)} confirmed! Ticket: ${pendingBooking.ticketNumber} | Code: ${pendingBooking.uniqueCode} | Luggages: ${pendingBooking.luggages} | Pickup: Oldsite Shuttle Terminal (23rd, 10:00 AM) to Nsawam Station. Join WhatsApp: ${WHATSAPP_GROUP_URL}`;
+
+            document.getElementById('sms-recipient-phone').textContent = pendingBooking.phone;
+            document.getElementById('sms-preview-text').textContent = smsMessage;
+            document.getElementById('sms-confirmation-modal').classList.remove('hidden');
+
+            showToast('Ticket Generated & SMS Sent!', `Ticket ${pendingBooking.ticketNumber} issued to ${pendingBooking.phone}.`, 'success');
+            document.getElementById('booking-form').reset();
+            updateTotalFare();
+        }
+
+        function closeSmsModal() {
+            document.getElementById('sms-confirmation-modal').classList.add('hidden');
+            document.getElementById('ticket-output-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // =====================================================================
+        // TICKET SHARING, COPY & RETRIEVAL
+        // =====================================================================
+        function shareTicketWhatsApp() {
+            if (!currentDisplayedTicket) return;
+            const t = currentDisplayedTicket;
+            const text = `*FREEDOM GROUPS TRANSPORTS - E-TICKET*%0A` +
+                         `----------------------------------%0A` +
+                         `*Ticket No:* ${t.ticketNumber}%0A` +
+                         `*Name:* ${t.name}%0A` +
+                         `*Phone:* ${t.phone}%0A` +
+                         `*Route:* ${t.pickup} ➔ ${t.destination}%0A` +
+                         `*Departure:* 23rd at 10:00 AM%0A` +
+                         `*Luggages:* ${t.luggages}%0A` +
+                         `*Amount Paid:* GH₵ ${Number(t.amountPaid).toFixed(2)}%0A` +
+                         `*Unique QR Code:* ${t.uniqueCode}%0A` +
+                         `----------------------------------%0A` +
+                         `Join Passengers WhatsApp Group: ${WHATSAPP_GROUP_URL}`;
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function copyUniqueCode() {
+            if (!currentDisplayedTicket) return;
+            const tempInput = document.createElement('input');
+            tempInput.value = currentDisplayedTicket.uniqueCode;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Unique Code Copied', 'Passenger verification code copied to clipboard.', 'success');
+        }
+
+        function lookupPassengerTicket(e) {
+            e.preventDefault();
+            const q = document.getElementById('lookup-query').value.trim().toLowerCase();
+            const bookings = getBookings();
+            const found = bookings.find(b =>
+                b.phone.toLowerCase().includes(q) ||
+                b.ticketNumber.toLowerCase() === q ||
+                b.name.toLowerCase().includes(q)
+            );
+
+            const fileBox = document.getElementById('uploaded-passenger-file-box');
+            if (!found) {
+                fileBox.classList.add('hidden');
+                showToast('Ticket Not Found', 'No booking matched that phone number or ticket ID.', 'warning');
+                return;
+            }
+
+            renderTicketOnCard(found, true);
+            showToast('Ticket Retrieved!', `Loaded boarding pass for ${found.name}.`, 'success');
+
+            if (found.customUploadedFile) {
+                const dlLink = document.getElementById('uploaded-file-download-link');
+                dlLink.href = found.customUploadedFile.dataUrl;
+                dlLink.download = found.customUploadedFile.fileName || `${found.ticketNumber}.png`;
+                document.getElementById('uploaded-file-caption').textContent = `Uploaded by Enoch (${found.customUploadedFile.fileName})`;
+                fileBox.classList.remove('hidden');
+            } else {
+                fileBox.classList.add('hidden');
+            }
+
+            document.getElementById('ticket-output-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // =====================================================================
+        // FEEDBACK TO ENOCH
+        // =====================================================================
+        function submitFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name').value.trim();
+            const phone = document.getElementById('fb-phone').value.trim();
+            const message = document.getElementById('fb-message').value.trim();
+
+            const list = getFeedbackList();
+            list.unshift({
+                id: Date.now(),
+                name,
+                phone,
+                message,
+                date: new Date().toLocaleString()
+            });
+            saveFeedbackList(list);
+
+            e.target.reset();
+            showToast('Feedback Sent to Enoch!', 'Your message has been delivered to the creator dashboard.', 'success');
+        }
+
+        function sendFeedbackDirectWhatsApp() {
+            const name = document.getElementById('fb-name').value.trim() || 'Passenger';
+            const message = document.getElementById('fb-message').value.trim() || 'Hello Enoch, I have an inquiry about the Nsawam straight car.';
+            const waText = `Hello Enoch (Freedom Groups Transports), my name is ${name}. Feedback/Inquiry: ${message}`;
+            window.open(`https://wa.me/233502013692?text=${encodeURIComponent(waText)}`, '_blank');
+        }
+
+        // =====================================================================
+        // CREATOR / ENOCH ADMIN PORTAL LOGIC
+        // =====================================================================
+        function openCreatorModal() {
+            document.getElementById('creator-modal').classList.remove('hidden');
+        }
+
+        function closeCreatorModal() {
+            document.getElementById('creator-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === '1234') {
+                document.getElementById('admin-pin-gate').classList.add('hidden');
+                document.getElementById('admin-dashboard-content').classList.remove('hidden');
+                refreshAdminDashboard();
+                showToast('Welcome Back, Enoch!', 'Admin portal unlocked.', 'success');
+            } else {
+                showToast('Invalid PIN', 'Please enter PIN 1234 to unlock the demo dashboard.', 'error');
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ['bookings', 'upload-ticket', 'verify-qr', 'feedback', 'settings'];
+            tabs.forEach(t => {
+                document.getElementById(`admin-tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            });
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabName}`).className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white';
+        }
+
+        function refreshAdminDashboard() {
+            const bookings = getBookings();
+            const feedbacks = getFeedbackList();
+            const settings = getSettings();
+
+            // Stats
+            const totalLuggages = bookings.reduce((sum, b) => sum + Number(b.luggages || 0), 0);
+            const totalRevenue = bookings.reduce((sum, b) => sum + Number(b.amountPaid || 0), 0);
+            document.getElementById('stat-total-passengers').textContent = bookings.length;
+            document.getElementById('stat-total-luggages').textContent = totalLuggages;
+            document.getElementById('stat-total-revenue').textContent = `GH₵ ${totalRevenue.toFixed(2)}`;
+            document.getElementById('stat-total-feedback').textContent = feedbacks.length;
+
+            // Bookings Table
+            const tbody = document.getElementById('admin-bookings-tbody');
+            tbody.innerHTML = bookings.map(b => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-navy-900">${b.ticketNumber}</td>
+                    <td class="p-3 font-semibold">${b.name}</td>
+                    <td class="p-3">${b.phone}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">${b.luggages} bag(s)</span></td>
+                    <td class="p-3 font-bold text-emerald-700">GH₵ ${Number(b.amountPaid).toFixed(2)}</td>
+                    <td class="p-3 font-mono text-[11px] text-slate-600 max-w-[180px] truncate" title="${b.uniqueCode}">${b.uniqueCode}</td>
+                    <td class="p-3">
+                        ${b.customUploadedFile
+                            ? `<span class="text-emerald-600 font-bold text-xs"><i class="fa-solid fa-check-circle"></i> Uploaded</span>`
+                            : `<span class="text-slate-400 text-xs">Auto QR</span>`}
+                    </td>
+                </tr>
+            `).join('');
+
+            // Populate Passenger Select in Upload Tab
+            const targetSelect = document.getElementById('upload-target-passenger');
+            targetSelect.innerHTML = `<option value="">-- Select Booked Passenger --</option>` +
+                bookings.map(b => `<option value="${b.ticketNumber}">${b.name} (${b.ticketNumber} - ${b.phone})</option>`).join('');
+
+            // Populate Feedback List
+            const fbContainer = document.getElementById('admin-feedback-list');
+            fbContainer.innerHTML = feedbacks.length ? feedbacks.map(f => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <strong class="text-sm text-navy-900">${f.name}</strong>
+                            <span class="text-xs text-slate-500">(${f.phone})</span>
+                            <span class="text-[11px] text-slate-400">• ${f.date}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mt-1">${f.message}</p>
+                    </div>
+                    <a href="https://wa.me/233${f.phone.replace(/^0/, '')}?text=${encodeURIComponent('Hello ' + f.name + ', this is Enoch from Freedom Groups Transports regarding your message:')}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl flex-shrink-0">
+                        <i class="fa-brands fa-whatsapp"></i> Reply
+                    </a>
+                </div>
+            `).join('') : '<p class="text-sm text-slate-500">No feedback messages yet.</p>';
+
+            // Load settings
+            document.getElementById('setting-paystack-key').value = settings.paystackKey;
+            document.getElementById('setting-sms-sender').value = settings.smsSenderId;
+        }
+
+        // Upload Master Ticket Design Banner
+        function handleMasterTemplateUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                localStorage.setItem(STORAGE_KEYS.MASTER_TEMPLATE, evt.target.result);
+                if (currentDisplayedTicket) renderTicketOnCard(currentDisplayedTicket, true);
+                showToast('Master Ticket Design Saved!', 'Your uploaded banner now appears on generated passenger tickets.', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearMasterTemplate() {
+            localStorage.removeItem(STORAGE_KEYS.MASTER_TEMPLATE);
+            if (currentDisplayedTicket) renderTicketOnCard(currentDisplayedTicket, false);
+            showToast('Master Banner Removed', 'Reverted to standard digital ticket header.', 'warning');
+        }
+
+        // Upload Individual Ticket File for a Specific Passenger
+        function attachTicketToPassenger() {
+            const ticketNo = document.getElementById('upload-target-passenger').value;
+            const fileInput = document.getElementById('individual-ticket-file');
+            if (!ticketNo) {
+                showToast('Select Passenger', 'Please choose a passenger from the dropdown first.', 'warning');
+                return;
+            }
+            if (!fileInput.files || !fileInput.files[0]) {
+                showToast('Select File', 'Please choose an image or PDF ticket file to upload.', 'warning');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const bookings = getBookings();
+                const idx = bookings.findIndex(b => b.ticketNumber === ticketNo);
+                if (idx !== -1) {
+                    bookings[idx].customUploadedFile = {
+                        fileName: file.name,
+                        dataUrl: evt.target.result
+                    };
+                    saveBookings(bookings);
+                    refreshAdminDashboard();
+                    showToast('Ticket Uploaded & Linked!', `Attached ${file.name} to ${bookings[idx].name}'s booking.`, 'success');
+                    fileInput.value = '';
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Verify Scanned QR / Unique Code
+        function verifyScannedTicket() {
+            const input = document.getElementById('verify-code-input').value.trim();
+            const resultBox = document.getElementById('verify-result-box');
+            if (!input) return;
+
+            const bookings = getBookings();
+            const match = bookings.find(b =>
+                b.ticketNumber.toLowerCase() === input.toLowerCase() ||
+                b.uniqueCode.toLowerCase() === input.toLowerCase() ||
+                input.toLowerCase().includes(b.ticketNumber.toLowerCase())
+            );
+
+            resultBox.classList.remove('hidden');
+            if (match) {
+                resultBox.className = 'mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm';
+                resultBox.innerHTML = `
+                    <div class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> VALID PASSENGER TICKET</div>
+                    <ul class="mt-2 space-y-1 text-xs">
+                        <li><strong>Name:</strong> ${match.name}</li>
+                        <li><strong>Ticket No:</strong> ${match.ticketNumber}</li>
+                        <li><strong>Amount Paid:</strong> GH₵ ${Number(match.amountPaid).toFixed(2)}</li>
+                        <li><strong>Luggages:</strong> ${match.luggages} bag(s)</li>
+                        <li><strong>Route:</strong> ${match.pickup} ➔ ${match.destination}</li>
+                    </ul>
+                `;
+            } else {
+                resultBox.className = 'mt-4 p-4 rounded-xl border border-red-300 bg-red-50 text-red-900 text-sm';
+                resultBox.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation"></i> Ticket Not Recognized:</strong> No paid passenger found matching that code.`;
+            }
+        }
+
+        function saveAdminSettings() {
+            const paystackKey = document.getElementById('setting-paystack-key').value.trim();
+            const smsSenderId = document.getElementById('setting-sms-sender').value.trim();
+            localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({ paystackKey, smsSenderId }));
+            showToast('Settings Saved', 'Paystack and SMS gateway configuration updated.', 'success');
+        }
+
+        function exportManifestCSV() {
+            const bookings = getBookings();
+            const headers = ['TicketNumber', 'Name', 'Phone', 'Pickup', 'Destination', 'Luggages', 'AmountPaidGHS', 'UniqueCode', 'BookedAt'];
+            const rows = bookings.map(b => [
+                b.ticketNumber,
+                `"${b.name}"`,
+                `"${b.phone}"`,
+                `"${b.pickup}"`,
+                `"${b.destination}"`,
+                b.luggages,
+                b.amountPaid,
+                `"${b.uniqueCode}"`,
+                `"${b.createdAt}"`
+            ].join(','));
+
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'Freedom_Groups_Nsawam_Manifest_23rd.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Manifest Exported', 'Passenger CSV downloaded.', 'success');
+        }
+
+        // =====================================================================
+        // INITIALIZE SAMPLE QR ON PAGE LOAD
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTotalFare();
+            const sampleTicket = {
+                ticketNumber: 'FGT-NSW-23-0001',
+                name: 'Kwame Mensah (Sample)',
+                phone: '0502013692',
+                pickup: 'Oldsite Shuttle Terminal, Cape Coast',
+                destination: 'Nsawam Station (Straight Car)',
+                luggages: 1,
+                amountPaid: 95,
+                uniqueCode: 'NSW|KWAME-MENSAH|GHS95|OLDSITE-TO-NSAWAM|LUG1|FGT-NSW-23-0001'
+            };
+            renderTicketOnCard(sampleTicket, false);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Freedom Groups Transports",
+  "description": "Straight car bus booking, Paystack checkout, QR boarding passes, and admin portal for Cape Coast to Nsawam with Enoch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
