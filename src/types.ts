@@ -49,6 +49,7 @@ declare global {
         amount: number;
         currency: string;
         ref: string;
+        channels?: string[];
         metadata?: {
           custom_fields: Array<{
             display_name: string;

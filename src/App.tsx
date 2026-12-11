@@ -93,6 +93,11 @@ export default function App() {
     const cleanName = passengerName.trim();
     if (!cleanName || !cleanPhone) return;
 
+    const phoneDigits = cleanPhone.replace(/\D/g, '') || '0500000000';
+    const rawEmail = passengerEmail.trim().toLowerCase();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail);
+    const safeEmail = isValidEmail ? rawEmail : `bookings.${phoneDigits}@freedomgroups.com`;
+
     const randomDigits = Math.floor(1000 + Math.random() * 9000);
     const ticketNumber = `FGT-NSW-23-${randomDigits}`;
     const codeName = cleanName.toUpperCase().replace(/[^A-Z0-9]/g, '-');
@@ -102,7 +107,7 @@ export default function App() {
       ticketNumber,
       name: cleanName,
       phone: cleanPhone,
-      email: passengerEmail.trim() || `${cleanPhone}@freedomgroups.gh`,
+      email: safeEmail,
       pickup: pickupLocation,
       destination: destinationLocation,
       luggages: luggageCount,
@@ -116,20 +121,21 @@ export default function App() {
     setPendingBooking(draft);
   };
 
-  const handlePaymentComplete = (_paymentRef: string) => {
-    if (!pendingBooking) return;
-    const nextBookings = [pendingBooking, ...bookings];
-    setBookings(nextBookings);
-    saveBookings(nextBookings);
+  const handlePaymentComplete = (_paymentRef: string, completedBooking: Booking) => {
+    setBookings((prev) => {
+      const nextBookings = [completedBooking, ...prev];
+      saveBookings(nextBookings);
+      return nextBookings;
+    });
 
-    setDisplayedTicket(pendingBooking);
+    setDisplayedTicket(completedBooking);
     setIsOfficialTicket(true);
-    setConfirmedSmsBooking(pendingBooking);
+    setConfirmedSmsBooking(completedBooking);
     setPendingBooking(null);
 
     addToast(
       'Ticket Generated & SMS Sent',
-      `Ticket ${pendingBooking.ticketNumber} issued to ${pendingBooking.phone}.`,
+      `Ticket ${completedBooking.ticketNumber} issued to ${completedBooking.phone}.`,
       'success',
     );
 
@@ -572,7 +578,8 @@ export default function App() {
                         id="passenger-phone"
                         type="tel"
                         required
-                        pattern="[0-9+\s]{10,15}"
+                        pattern="[0-9+\-\s()]{9,20}"
+                        title="Enter a valid phone number (e.g. 0501234567)"
                         value={passengerPhone}
                         onChange={(e) => setPassengerPhone(e.target.value)}
                         placeholder="e.g. 0501234567"

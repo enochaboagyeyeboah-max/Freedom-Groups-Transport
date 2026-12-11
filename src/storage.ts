@@ -78,7 +78,11 @@ export function getBookings(): Booking[] {
 }
 
 export function saveBookings(list: Booking[]): void {
-  localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
+  try {
+    localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(list));
+  } catch {
+    // Ignore storage quota errors so transaction completion still succeeds in memory
+  }
 }
 
 export function getFeedbackList(): FeedbackItem[] {
@@ -94,7 +98,11 @@ export function getFeedbackList(): FeedbackItem[] {
 }
 
 export function saveFeedbackList(list: FeedbackItem[]): void {
-  localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(list));
+  try {
+    localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(list));
+  } catch {
+    // Ignore storage quota errors
+  }
 }
 
 export function getSettings(): GatewaySettings {
@@ -105,12 +113,22 @@ export function getSettings(): GatewaySettings {
         paystackKey: DEFAULT_PAYSTACK_PUBLIC_KEY,
         smsSenderId: 'FREEDOMGRP',
       };
-      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(initial));
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(initial));
+      } catch {
+        // Ignore storage write errors
+      }
       return initial;
     }
     const parsed = JSON.parse(raw) as Partial<GatewaySettings>;
+    const key =
+      parsed.paystackKey &&
+      parsed.paystackKey.startsWith('pk_') &&
+      !parsed.paystackKey.includes('demo')
+        ? parsed.paystackKey
+        : DEFAULT_PAYSTACK_PUBLIC_KEY;
     return {
-      paystackKey: parsed.paystackKey || DEFAULT_PAYSTACK_PUBLIC_KEY,
+      paystackKey: key,
       smsSenderId: parsed.smsSenderId || 'FREEDOMGRP',
     };
   } catch {
@@ -122,17 +140,33 @@ export function getSettings(): GatewaySettings {
 }
 
 export function saveSettings(settings: GatewaySettings): void {
-  localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+  try {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+  } catch {
+    // Ignore storage write errors
+  }
 }
 
 export function getMasterTemplate(): string | null {
-  return localStorage.getItem(STORAGE_KEYS.MASTER_TEMPLATE);
+  try {
+    return localStorage.getItem(STORAGE_KEYS.MASTER_TEMPLATE);
+  } catch {
+    return null;
+  }
 }
 
 export function saveMasterTemplate(dataUrl: string): void {
-  localStorage.setItem(STORAGE_KEYS.MASTER_TEMPLATE, dataUrl);
+  try {
+    localStorage.setItem(STORAGE_KEYS.MASTER_TEMPLATE, dataUrl);
+  } catch {
+    // Ignore storage quota errors
+  }
 }
 
 export function clearMasterTemplateStorage(): void {
-  localStorage.removeItem(STORAGE_KEYS.MASTER_TEMPLATE);
+  try {
+    localStorage.removeItem(STORAGE_KEYS.MASTER_TEMPLATE);
+  } catch {
+    // Ignore storage errors
+  }
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, CreditCard, Lock, Smartphone, X } from 'lucide-react';
 import type { Booking, ToastType } from '../types';
 
@@ -6,7 +6,7 @@ interface PaystackModalProps {
   booking: Booking | null;
   paystackPublicKey: string;
   onClose: () => void;
-  onPaymentComplete: (paymentRef: string) => void;
+  onPaymentComplete: (paymentRef: string, completedBooking: Booking) => void;
   onToast: (title: string, message: string, type?: ToastType) => void;
 }
 
@@ -22,29 +22,48 @@ export function PaystackModal({
   const [momoNumber, setMomoNumber] = useState(booking?.phone || '');
   const [isLoadingPaystack, setIsLoadingPaystack] = useState(false);
 
+  useEffect(() => {
+    if (booking?.phone) {
+      setMomoNumber(booking.phone);
+    }
+  }, [booking]);
+
   if (!booking) return null;
 
   const ensurePaystackLoaded = (): Promise<boolean> => {
     if (window.PaystackPop) return Promise.resolve(true);
+
     return new Promise((resolve) => {
-      const existing = document.querySelector('script[data-paystack-inline="true"]');
-      if (existing) {
-        existing.addEventListener('load', () => resolve(Boolean(window.PaystackPop)), { once: true });
-        existing.addEventListener('error', () => resolve(false), { once: true });
-        return;
+      const staleScript = document.querySelector('script[data-paystack-inline="true"]');
+      if (staleScript) {
+        staleScript.remove();
       }
+
+      let settled = false;
+      const finish = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(ok);
+      };
+
+      const timer = window.setTimeout(() => {
+        finish(Boolean(window.PaystackPop));
+      }, 8000);
+
       const script = document.createElement('script');
       script.src = 'https://js.paystack.co/v1/inline.js';
       script.async = true;
       script.setAttribute('data-paystack-inline', 'true');
-      script.onload = () => resolve(Boolean(window.PaystackPop));
-      script.onerror = () => resolve(false);
+      script.onload = () => finish(Boolean(window.PaystackPop));
+      script.onerror = () => finish(false);
       document.body.appendChild(script);
     });
   };
 
   const launchLivePaystack = async () => {
-    if (!paystackPublicKey || !paystackPublicKey.startsWith('pk_')) {
+    const activeKey = paystackPublicKey.trim();
+    if (!activeKey || !activeKey.startsWith('pk_')) {
       onToast(
         'Invalid Paystack Key',
         'Set a valid Paystack Public Key in Enoch Admin > API Settings.',
@@ -54,47 +73,57 @@ export function PaystackModal({
     }
 
     setIsLoadingPaystack(true);
-    const loaded = await ensurePaystackLoaded();
-    setIsLoadingPaystack(false);
-
-    if (!loaded || !window.PaystackPop) {
-      onToast(
-        'Paystack SDK Unavailable',
-        'Paystack Inline script could not load in this browser frame. You can confirm booking below.',
-        'warning',
-      );
-      return;
-    }
-
     try {
+      const loaded = await ensurePaystackLoaded();
+
+      if (!loaded || !window.PaystackPop) {
+        onToast(
+          'Paystack Pop-up Blocked',
+          'Your browser blocked the Paystack window. Allow popups or use Instant Confirm after MoMo payment.',
+          'warning',
+        );
+        return;
+      }
+
+      const uniqueRef = `${booking.ticketNumber}-${Date.now()}`;
+      const amountPesewas = Math.max(100, Math.round(Number(booking.amountPaid) * 100));
+
       const handler = window.PaystackPop.setup({
-        key: paystackPublicKey,
+        key: activeKey,
         email: booking.email,
-        amount: Math.round(booking.amountPaid * 100),
+        amount: amountPesewas,
         currency: 'GHS',
-        ref: booking.ticketNumber,
+        ref: uniqueRef,
+        channels: channel === 'card' ? ['card', 'mobile_money'] : ['mobile_money', 'card'],
         metadata: {
           custom_fields: [
             { display_name: 'Passenger Name', variable_name: 'passenger_name', value: booking.name },
-            { display_name: 'Phone', variable_name: 'phone', value: booking.phone },
+            { display_name: 'Phone', variable_name: 'phone', value: momoNumber || booking.phone },
+            { display_name: 'Preferred Network', variable_name: 'momo_network', value: momoNetwork },
             { display_name: 'Luggages', variable_name: 'luggages', value: booking.luggages },
-            { display_name: 'Unique Code', variable_name: 'unique_code', value: booking.uniqueCode },
+            { display_name: 'Ticket Number', variable_name: 'ticket_number', value: booking.ticketNumber },
           ],
         },
         callback: (response) => {
-          onPaymentComplete(response.reference);
+          onPaymentComplete(response.reference || uniqueRef, booking);
         },
         onClose: () => {
-          onToast('Payment Cancelled', 'Paystack window was closed before completing payment.', 'warning');
+          onToast(
+            'Checkout Closed',
+            'Paystack window was closed before completing payment. You can click Pay again anytime.',
+            'warning',
+          );
         },
       });
       handler.openIframe();
     } catch {
       onToast(
-        'Paystack Checkout Notice',
-        'Use the direct authorization button below if popup checkout is blocked.',
+        'Paystack Checkout Error',
+        'Could not launch Paystack checkout. Please retry or use Instant Confirm after MoMo payment.',
         'warning',
       );
+    } finally {
+      setIsLoadingPaystack(false);
     }
   };
 
@@ -236,11 +265,11 @@ export function PaystackModal({
             </button>
             <button
               type="button"
-              onClick={() => onPaymentComplete(booking.ticketNumber)}
+              onClick={() => onPaymentComplete(booking.ticketNumber, booking)}
               className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-              <span>Instant Confirm & Issue Ticket (MoMo Already Paid)</span>
+              <span>Instant Confirm &amp; Issue Ticket (MoMo Already Paid)</span>
             </button>
           </div>
         </div>
