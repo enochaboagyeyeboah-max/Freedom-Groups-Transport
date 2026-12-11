@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, CreditCard, Lock, Smartphone, X } from 'lucide-react';
+import { CreditCard, Lock, Smartphone, X } from 'lucide-react';
 import type { Booking, ToastType } from '../types';
 
 interface PaystackModalProps {
@@ -79,7 +79,7 @@ export function PaystackModal({
       if (!loaded || !window.PaystackPop) {
         onToast(
           'Paystack Pop-up Blocked',
-          'Your browser blocked the Paystack window. Allow popups or use Instant Confirm after MoMo payment.',
+          'Paystack could not load. Check your internet connection, allow payment pop-ups, and try again.',
           'warning',
         );
         return;
@@ -119,7 +119,7 @@ export function PaystackModal({
     } catch {
       onToast(
         'Paystack Checkout Error',
-        'Could not launch Paystack checkout. Please retry or use Instant Confirm after MoMo payment.',
+        'Could not launch Paystack checkout. Please try again. If this keeps happening, contact the transport coordinator to check the Paystack account and public key.',
         'warning',
       );
     } finally {
@@ -262,14 +262,6 @@ export function PaystackModal({
                   ? 'Opening Paystack...'
                   : `Pay GH₵ ${booking.amountPaid.toFixed(2)} via Paystack`}
               </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onPaymentComplete(booking.ticketNumber, booking)}
-              className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-              <span>Instant Confirm &amp; Issue Ticket (MoMo Already Paid)</span>
             </button>
           </div>
         </div>
