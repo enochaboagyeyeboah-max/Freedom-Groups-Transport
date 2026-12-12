@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: freedom-groups-transport-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install --legacy-peer-deps
+    startCommand: npm run start:api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SITE_ORIGIN
+        value: https://enochaboagyeyeboah-max.github.io
+      - key: PUBLIC_API_URL
+        value: https://freedom-groups-transport-api.onrender.com
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: HUBTEL_SMS_CLIENT_ID
+        sync: false
+      - key: HUBTEL_SMS_CLIENT_SECRET
+        sync: false
+      - key: HUBTEL_SMS_SENDER_ID
+        value: FREEDOMGRP
+      - key: TICKET_SIGNING_SECRET
+        sync: false
+    disk:
+      name: freedom-groups-data
+      mountPath: /var/data
+      sizeGB: 1
