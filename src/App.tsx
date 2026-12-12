@@ -928,6 +928,7 @@ export default function App() {
 
       <SmsConfirmationModal
         booking={confirmedSmsBooking}
+        smsSent={smsWasSent}
         onClose={() => {
           setConfirmedSmsBooking(null);
           document.getElementById('ticket-output-wrapper')?.scrollIntoView({
