@@ -6,7 +6,7 @@ interface PaystackModalProps {
   booking: Booking | null;
   paystackPublicKey: string;
   onClose: () => void;
-  onPaymentComplete: (paymentRef: string, completedBooking: Booking) => void;
+  onPaymentComplete: (paymentRef: string, completedBooking: Booking, smsSent: boolean) => void;
   onToast: (title: string, message: string, type?: ToastType) => void;
 }
 
@@ -17,6 +17,7 @@ export function PaystackModal({
   onPaymentComplete,
   onToast,
 }: PaystackModalProps) {
+  const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://freedom-groups-transport-api.onrender.com').replace(/\\/$/, '');
   const [channel, setChannel] = useState<'momo' | 'card'>('momo');
   const [momoNetwork, setMomoNetwork] = useState('MTN');
   const [momoNumber, setMomoNumber] = useState(booking?.phone || '');
@@ -86,7 +87,25 @@ export function PaystackModal({
       }
 
       const uniqueRef = `${booking.ticketNumber}-${Date.now()}`;
-      const amountPesewas = Math.max(100, Math.round(Number(booking.amountPaid) * 100));
+      const prepareResponse = await fetch(`${API_BASE}/api/bookings/prepare`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ticketNumber: booking.ticketNumber,
+          name: booking.name,
+          phone: booking.phone,
+          email: booking.email,
+          pickup: booking.pickup,
+          destination: booking.destination,
+          luggages: booking.luggages,
+          reference: uniqueRef,
+        }),
+      });
+      const prepared = await prepareResponse.json().catch(() => ({}));
+      if (!prepareResponse.ok || !prepared.ok) {
+        throw new Error(prepared.error || 'Could not prepare a secure booking. Please try again.');
+      }
+      const amountPesewas = Math.round(Number(prepared.amount) * 100);
 
       const handler = window.PaystackPop.setup({
         key: activeKey,
@@ -104,8 +123,39 @@ export function PaystackModal({
             { display_name: 'Ticket Number', variable_name: 'ticket_number', value: booking.ticketNumber },
           ],
         },
-        callback: (response) => {
-          onPaymentComplete(response.reference || uniqueRef, booking);
+        callback: async (response) => {
+          try {
+            const reference = response.reference || uniqueRef;
+            const verificationResponse = await fetch(`${API_BASE}/api/payments/verify`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ reference }),
+            });
+            const verification = await verificationResponse.json().catch(() => ({}));
+            if (!verificationResponse.ok || !verification.ok || !verification.verified || !verification.booking) {
+              onToast(
+                'Payment Not Verified',
+                verification.error || 'We could not verify this payment yet. Your ticket has not been issued. Contact the transport coordinator before paying again.',
+                'warning',
+              );
+              return;
+            }
+            const confirmedBooking = { ...booking, ...verification.booking };
+            onPaymentComplete(reference, confirmedBooking, verification.smsSent === true);
+            if (!verification.smsSent) {
+              onToast(
+                'Payment Verified — SMS Pending',
+                'Your ticket is ready, but the SMS could not be sent. Save the ticket now and contact the coordinator.',
+                'warning',
+              );
+            }
+          } catch {
+            onToast(
+              'Payment Made — Verification Pending',
+              'We could not reach the verification service. Do not pay again yet; contact the transport coordinator with your Paystack reference.',
+              'warning',
+            );
+          }
         },
         onClose: () => {
           onToast(
