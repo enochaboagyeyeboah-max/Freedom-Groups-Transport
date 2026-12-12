@@ -17,7 +17,7 @@ export function PaystackModal({
   onPaymentComplete,
   onToast,
 }: PaystackModalProps) {
-  const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://freedom-groups-transport-api.onrender.com').replace(/\\/$/, '');
+  const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'https://freedom-groups-transport-api.onrender.com').replace(/\/$/, '');
   const [channel, setChannel] = useState<'momo' | 'card'>('momo');
   const [momoNetwork, setMomoNetwork] = useState('MTN');
   const [momoNumber, setMomoNumber] = useState(booking?.phone || '');
