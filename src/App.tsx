@@ -46,6 +46,7 @@ export default function App() {
   const [isOfficialTicket, setIsOfficialTicket] = useState(false);
   const [pendingBooking, setPendingBooking] = useState<Booking | null>(null);
   const [confirmedSmsBooking, setConfirmedSmsBooking] = useState<Booking | null>(null);
+  const [smsWasSent, setSmsWasSent] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
 
   // Booking Form state
@@ -121,7 +122,7 @@ export default function App() {
     setPendingBooking(draft);
   };
 
-  const handlePaymentComplete = (_paymentRef: string, completedBooking: Booking) => {
+  const handlePaymentComplete = (_paymentRef: string, completedBooking: Booking, smsSent: boolean) => {
     setBookings((prev) => {
       const nextBookings = [completedBooking, ...prev];
       saveBookings(nextBookings);
@@ -131,12 +132,15 @@ export default function App() {
     setDisplayedTicket(completedBooking);
     setIsOfficialTicket(true);
     setConfirmedSmsBooking(completedBooking);
+    setSmsWasSent(smsSent);
     setPendingBooking(null);
 
     addToast(
-      'Ticket Generated & SMS Sent',
-      `Ticket ${completedBooking.ticketNumber} issued to ${completedBooking.phone}.`,
-      'success',
+      smsSent ? 'Ticket Generated & SMS Sent' : 'Ticket Generated — SMS Pending',
+      smsSent
+        ? `Ticket ${completedBooking.ticketNumber} issued and SMS accepted for ${completedBooking.phone}.`
+        : `Ticket ${completedBooking.ticketNumber} is ready, but SMS delivery was not confirmed.`,
+      smsSent ? 'success' : 'warning',
     );
 
     setPassengerName('');
