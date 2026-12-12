@@ -149,7 +149,7 @@ app.post('/api/payments/verify', async (req, res) => {
     let smsMessageId = booking.smsMessageId || null;
     let smsError = null;
     if (!smsSent) {
-      const content = `Freedom Groups: Payment GHS ${booking.amountPaid.toFixed(2)} confirmed. Ticket ${booking.ticketNumber}. Open your QR ticket: ${url}`;
+      const content = `FREEDOM GROUPS TRANSPORTS E-TICKET\nTicket No: ${booking.ticketNumber}\nAmount Paid: GHS ${booking.amountPaid.toFixed(2)}\nPickup: ${booking.pickup}\nDestination: ${booking.destination}\nLuggages: ${booking.luggages}\nUnique Code: ${booking.uniqueCode}\nFull QR Ticket: ${url}`;
       try {
         const sms = await sendHubtelSms(booking.phone, content);
         smsSent = true;
