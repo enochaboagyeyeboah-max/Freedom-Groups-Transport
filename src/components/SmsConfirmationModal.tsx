@@ -4,10 +4,11 @@ import { WHATSAPP_GROUP_URL } from '../storage';
 
 interface SmsConfirmationModalProps {
   booking: Booking | null;
+  smsSent: boolean;
   onClose: () => void;
 }
 
-export function SmsConfirmationModal({ booking, onClose }: SmsConfirmationModalProps) {
+export function SmsConfirmationModal({ booking, smsSent, onClose }: SmsConfirmationModalProps) {
   if (!booking) return null;
 
   const smsText = `FREEDOM GROUPS TRANSPORTS: Hello ${booking.name}, payment of GHS ${booking.amountPaid.toFixed(
@@ -31,10 +32,10 @@ export function SmsConfirmationModal({ booking, onClose }: SmsConfirmationModalP
             </div>
             <div>
               <h3 id="sms-modal-title" className="font-display font-extrabold text-lg">
-                Booking Confirmed & SMS Sent
+                {smsSent ? 'Booking Confirmed & SMS Sent' : 'Booking Confirmed — SMS Pending'}
               </h3>
               <p className="text-xs text-emerald-100">
-                Your unique QR boarding pass is ready below.
+                {smsSent ? 'Your QR ticket link has been sent by SMS.' : 'Your ticket is ready below. SMS delivery still needs attention.'}
               </p>
             </div>
           </div>
@@ -53,12 +54,12 @@ export function SmsConfirmationModal({ booking, onClose }: SmsConfirmationModalP
             <div className="flex items-center justify-between text-xs text-slate-600 mb-2">
               <span className="font-bold text-[#0A1628] inline-flex items-center gap-1.5">
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                SMS Notification to {booking.phone}
+                {smsSent ? 'SMS sent to' : 'SMS not sent to'} {booking.phone}
               </span>
-              <span>Just now</span>
+              <span>{smsSent ? 'Submitted' : 'Pending'}</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-800 font-mono bg-white p-3.5 rounded-xl border border-slate-200 leading-relaxed break-words">
-              {smsText}
+              {smsSent ? smsText : 'Payment was verified, but the SMS provider did not accept the message. Please save your ticket and contact the transport coordinator.'}
             </p>
           </div>
 
