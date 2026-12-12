@@ -11,7 +11,7 @@ interface SmsConfirmationModalProps {
 export function SmsConfirmationModal({ booking, smsSent, onClose }: SmsConfirmationModalProps) {
   if (!booking) return null;
 
-  const smsText = `FREEDOM GROUPS TRANSPORTS: Hello ${booking.name}, payment of GHS ${booking.amountPaid.toFixed(
+  const smsText = `FREEDOM GROUPS TRANSPORTS E-TICKET\nTicket No: ${booking.ticketNumber}\nAmount Paid: GHS ${booking.amountPaid.toFixed(2)}\nPickup: ${booking.pickup}\nDestination: ${booking.destination}\nLuggages: ${booking.luggages}\nUnique Code: ${booking.uniqueCode}`;
     2,
   )} confirmed! Ticket: ${booking.ticketNumber} | Code: ${booking.uniqueCode} | Luggages: ${
     booking.luggages
