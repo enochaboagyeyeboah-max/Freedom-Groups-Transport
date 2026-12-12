@@ -11,11 +11,14 @@ interface SmsConfirmationModalProps {
 export function SmsConfirmationModal({ booking, smsSent, onClose }: SmsConfirmationModalProps) {
   if (!booking) return null;
 
-  const smsText = `FREEDOM GROUPS TRANSPORTS E-TICKET\nTicket No: ${booking.ticketNumber}\nAmount Paid: GHS ${booking.amountPaid.toFixed(2)}\nPickup: ${booking.pickup}\nDestination: ${booking.destination}\nLuggages: ${booking.luggages}\nUnique Code: ${booking.uniqueCode}`;
-    2,
-  )} confirmed! Ticket: ${booking.ticketNumber} | Code: ${booking.uniqueCode} | Luggages: ${
-    booking.luggages
-  } | Pickup: Oldsite Shuttle Terminal (23rd, 10:00 AM) to Nsawam Station. Join WhatsApp: ${WHATSAPP_GROUP_URL}`;
+  const smsText = `FREEDOM GROUPS TRANSPORTS E-TICKET
+Ticket No: ${booking.ticketNumber}
+Amount Paid: GHS ${booking.amountPaid.toFixed(2)}
+Pickup: ${booking.pickup}
+Destination: ${booking.destination}
+Luggages: ${booking.luggages}
+Unique Code: ${booking.uniqueCode}
+Full QR ticket link: included in the SMS`;
 
   return (
     <div
@@ -32,10 +35,10 @@ export function SmsConfirmationModal({ booking, smsSent, onClose }: SmsConfirmat
             </div>
             <div>
               <h3 id="sms-modal-title" className="font-display font-extrabold text-lg">
-                {smsSent ? 'Booking Confirmed & SMS Sent' : 'Booking Confirmed — SMS Pending'}
+                {smsSent ? 'Booking Confirmed & SMS Accepted' : 'Booking Confirmed — SMS Pending'}
               </h3>
               <p className="text-xs text-emerald-100">
-                {smsSent ? 'Your QR ticket link has been sent by SMS.' : 'Your ticket is ready below. SMS delivery still needs attention.'}
+                {smsSent ? 'Hubtel accepted the SMS request; final delivery may take a moment.' : 'Your ticket is ready below. SMS still needs attention.'}
               </p>
             </div>
           </div>
@@ -54,23 +57,19 @@ export function SmsConfirmationModal({ booking, smsSent, onClose }: SmsConfirmat
             <div className="flex items-center justify-between text-xs text-slate-600 mb-2">
               <span className="font-bold text-[#0A1628] inline-flex items-center gap-1.5">
                 <MessageSquare className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
-                {smsSent ? 'SMS sent to' : 'SMS not sent to'} {booking.phone}
+                {smsSent ? 'SMS request accepted for' : 'SMS not sent to'} {booking.phone}
               </span>
-              <span>{smsSent ? 'Submitted' : 'Pending'}</span>
+              <span>{smsSent ? 'Accepted' : 'Pending'}</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-800 font-mono bg-white p-3.5 rounded-xl border border-slate-200 leading-relaxed break-words">
-              {smsSent ? smsText : 'Payment was verified, but the SMS provider did not accept the message. Please save your ticket and contact the transport coordinator.'}
+            <p className="text-xs sm:text-sm text-slate-800 font-mono bg-white p-3.5 rounded-xl border border-slate-200 leading-relaxed break-words whitespace-pre-line">
+              {smsSent ? smsText : 'Payment was verified, but the SMS provider did not accept the message. Please keep your ticket available and contact the transport coordinator.'}
             </p>
           </div>
 
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div>
-              <h4 className="font-bold text-sm text-emerald-950">
-                Next Step: Join the Trip WhatsApp Group
-              </h4>
-              <p className="text-xs text-emerald-800">
-                Stay updated on boarding at Oldsite Shuttle Terminal.
-              </p>
+              <h4 className="font-bold text-sm text-emerald-950">Next Step: Join the Trip WhatsApp Group</h4>
+              <p className="text-xs text-emerald-800">Stay updated on boarding at Oldsite Shuttle Terminal.</p>
             </div>
             <a
               href={WHATSAPP_GROUP_URL}
