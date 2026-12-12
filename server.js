@@ -2,6 +2,7 @@ import express from 'express';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import QRCode from 'qrcode';
 
 const app = express();
 app.disable('x-powered-by');
@@ -178,7 +179,7 @@ app.get('/ticket/:ticketNumber', async (req, res) => {
     const bookings = await readBookings();
     const booking = Object.values(bookings).find(b => b.ticketNumber === ticketNumber && b.status === 'paid');
     if (!booking) return res.status(404).send('Ticket not found.');
-    const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent(booking.uniqueCode);
+    const qr = await QRCode.toDataURL(booking.uniqueCode, { width: 220, margin: 1 });
     res.setHeader('Cache-Control', 'no-store');
     res.type('html').send(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Freedom Groups Transport Ticket</title><style>body{font:16px Arial,sans-serif;background:#f1f5f9;color:#0a1628;margin:0;padding:20px}.card{max-width:560px;margin:20px auto;background:white;border-radius:18px;padding:24px;box-shadow:0 4px 20px #0001}h1{font-size:22px}small{color:#64748b}.row{padding:10px;margin:7px 0;background:#f8fafc;border-radius:8px}img{display:block;width:220px;height:220px;margin:20px auto}.paid{color:#047857;font-weight:bold}button{padding:12px 18px;background:#0a1628;color:white;border:0;border-radius:8px}</style><div class="card"><h1>Freedom Groups Transports</h1><p class="paid">Payment verified · Official e-ticket</p><div class="row"><small>Ticket number</small><br><b>${escapeHtml(booking.ticketNumber)}</b></div><div class="row"><small>Passenger</small><br><b>${escapeHtml(booking.name)}</b></div><div class="row"><small>Route</small><br><b>${escapeHtml(booking.pickup)} → ${escapeHtml(booking.destination)}</b></div><div class="row"><small>Departure</small><br><b>23rd · 10:00 AM</b></div><div class="row"><small>Luggage</small><br><b>${booking.luggages}</b></div><div class="row"><small>Amount paid</small><br><b>GH₵ ${booking.amountPaid.toFixed(2)}</b></div><img alt="Ticket QR code" src="${qr}"><div class="row"><small>Verification code</small><br><b>${escapeHtml(booking.uniqueCode)}</b></div><button onclick="window.print()">Print / Save PDF</button><p><small>Keep this ticket ready for boarding. Contact Enoch if you need assistance.</small></p></div></html>`);
   } catch (error) {
