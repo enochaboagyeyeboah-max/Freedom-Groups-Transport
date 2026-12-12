@@ -23,6 +23,8 @@ Freedom Groups Transports is a web-based bus booking and digital ticketing exper
 - Lucide React
 - `qrcode.react`
 - Paystack Inline JavaScript SDK
+- Express backend for payment verification and Hubtel SMS
+- `qrcode` for private, server-generated ticket QR codes
 
 ## Run Locally
 
@@ -56,6 +58,22 @@ Once the workflow succeeds and GitHub Pages is enabled for the repository, the s
 https://enochaboagyeyeboah-max.github.io/Freedom-Groups-Transport/
 
 Check the **Actions** tab for build/deployment status. If the first deployment is blocked, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+
+## Secure payments and SMS backend
+
+The repository includes an Express API (`server.js`) and `render.yaml` deployment blueprint. GitHub Pages only hosts the frontend; the API must be deployed separately (the blueprint targets Render). Set the backend environment variables from `.env.example` in the hosting dashboard. Never put secret keys in frontend code or commit them to GitHub.
+
+Required backend values:
+
+- `PAYSTACK_SECRET_KEY` — Paystack secret key (`sk_live_...` for live payments, or the test secret for test-mode testing).
+- `HUBTEL_SMS_CLIENT_ID` and `HUBTEL_SMS_CLIENT_SECRET` — Hubtel SMS API credentials.
+- `HUBTEL_SMS_SENDER_ID` — Hubtel-approved sender ID, at most 11 characters (the default `FREEDOMGRP` must be approved by Hubtel).
+- `TICKET_SIGNING_SECRET` — long, random secret used to protect ticket links.
+- `PUBLIC_API_URL` — public URL of the deployed API.
+- `SITE_ORIGIN` — allowed frontend origin.
+- `DATA_DIR` — persistent storage directory. The Render blueprint uses a persistent disk, which may require a paid plan.
+
+After deploying the backend, make sure `/health` responds successfully and the backend has all credentials. The frontend calls the API at `https://freedom-groups-transport-api.onrender.com`; if the deployed API uses a different address, update the fallback in `src/components/PaystackModal.tsx` and commit/redeploy the frontend. Hubtel's successful API response means the message was accepted for onward delivery, not guaranteed delivered. Test first with Paystack test credentials and a Hubtel test setup before using live credentials.
 
 ## Important Notes
 
