@@ -4,14 +4,12 @@ import type { Booking, ToastType } from '../types';
 
 interface PaystackModalProps {
   booking: Booking | null;
-  paystackPublicKey: string;
   onClose: () => void;
   onToast: (title: string, message: string, type?: ToastType) => void;
 }
 
 export function PaystackModal({
   booking,
-  paystackPublicKey,
   onClose,
   onToast,
 }: PaystackModalProps) {
