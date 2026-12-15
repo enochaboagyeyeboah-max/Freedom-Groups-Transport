@@ -38,8 +38,8 @@ function clean(value) {
   return String(value == null ? '' : value).replace(/[<>]/g, '').trim();
 }
 function phoneNumber(value) {
-  var phone = String(value || '').trim().replace(/[()\\s-]/g, '');
-  if (!/^\\+?[0-9]{9,15}$/.test(phone)) return null;
+  var phone = String(value || '').trim().replace(/[()\s-]/g, '');
+  if (!/^\+?[0-9]{9,15}$/.test(phone)) return null;
   if (phone.startsWith('+')) return phone;
   if (phone.startsWith('0')) return '+233' + phone.slice(1);
   return '+233' + phone;
@@ -92,7 +92,7 @@ async function sendTicketSms(row) {
     'To: ' + row.booking.destination,
     'Luggage: ' + row.booking.luggages,
     'Keep this SMS for boarding.'
-  ].join('\\n');
+  ].join('\n');
   const response = await fetch('https://sms.arkesel.com/api/v2/sms/send', {
     method: 'POST',
     headers: {
@@ -127,7 +127,7 @@ app.post('/api/payments/initialize', asyncRoute(async function (req, res) {
   const seatTier = clean(b.seatTier || 'Standard Straight Seat');
 
   if (!name || name.length > 120 || !phone ||
-      !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || email.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254 ||
       !pickup || !destination || pickup.length > 180 || destination.length > 180 ||
       !Number.isInteger(luggages) || luggages < 0 || luggages > 10) {
     return res.status(400).json({ error: 'Please provide valid passenger and journey details.' });
@@ -140,7 +140,7 @@ app.post('/api/payments/initialize', asyncRoute(async function (req, res) {
   const reference = 'FGT-' + Date.now() + '-' + crypto.randomBytes(5).toString('hex');
   const booking = { name: name, phone: phone, email: email, pickup: pickup, destination: destination,
     luggages: luggages, seatTier: seatTier, amountPaid: amountGhs };
-  const origin = (process.env.SITE_ORIGIN || 'https://enochaboagyeboah-max.github.io').replace(/\\/$/, '');
+  const origin = (process.env.SITE_ORIGIN || 'https://enochaboagyeboah-max.github.io').replace(/\/$/, '');
   const callbackUrl = process.env.PAYSTACK_CALLBACK_URL || origin + '/Freedom-Groups-Transport/?payment=return';
 
   const response = await fetch('https://api.paystack.co/transaction/initialize', {
