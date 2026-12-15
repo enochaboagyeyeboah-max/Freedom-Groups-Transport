@@ -77,7 +77,7 @@ export default function App() {
   };
 
   const fareSummary = useMemo(() => {
-    const luggageFee = luggageCount * 5;
+    const luggageFee = luggageCount === 3 ? 15 : luggageCount >= 4 ? 30 : 0;
     const total = STANDARD_SEAT_PRICE + luggageFee;
     const seatLabel = 'Standard Straight Seat';
     const lugNote =
