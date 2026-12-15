@@ -17,7 +17,7 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '32kb' }));
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS ||
-  'https://enochaboagyeboah-max.github.io')
+  'https://freedom-groups-transport.netlify.app')
   .split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 
 app.use(cors({
@@ -110,7 +110,7 @@ app.get('/health', function (_req, res) {
   res.json({ status: 'ok', service: 'freedom-groups-transport-api' });
 });
 
-app.post('/api/payments/initialize', asyncRoute(async function (req, res) {
+app.post('/payments/initialize', asyncRoute(async function (req, res) {
   if (!process.env.PAYSTACK_SECRET_KEY) return res.status(503).json({ error: 'Paystack is not configured.' });
   const b = req.body || {};
   const name = clean(b.name);
@@ -136,7 +136,7 @@ app.post('/api/payments/initialize', asyncRoute(async function (req, res) {
   const booking = { name: name, phone: phone, email: email, pickup: pickup, destination: destination,
     luggages: luggages, seatTier: seatTier, amountPaid: amountGhs };
   const origin = (process.env.SITE_ORIGIN || 'https://enochaboagyeboah-max.github.io').replace(/\/$/, '');
-  const callbackUrl = process.env.PAYSTACK_CALLBACK_URL || origin + '/Freedom-Groups-Transport/?payment=return';
+  const callbackUrl = process.env.PAYSTACK_CALLBACK_URL || origin + '/?payment=return';
 
   const response = await fetch('https://api.paystack.co/transaction/initialize', {
     method: 'POST',
@@ -162,7 +162,7 @@ app.post('/api/payments/initialize', asyncRoute(async function (req, res) {
     accessCode: data.data.access_code, amount: amountGhs, currency: 'GHS' });
 }));
 
-app.post('/api/payments/verify', asyncRoute(async function (req, res) {
+app.post('/payments/verify', asyncRoute(async function (req, res) {
   if (!process.env.PAYSTACK_SECRET_KEY) return res.status(503).json({ error: 'Paystack is not configured.' });
   const reference = String((req.body || {}).reference || '').trim();
   if (!/^[A-Za-z0-9_-]{8,100}$/.test(reference)) return res.status(400).json({ error: 'A valid payment reference is required.' });
@@ -203,12 +203,12 @@ app.post('/api/payments/verify', asyncRoute(async function (req, res) {
   res.json({ status: 'success', booking: publicBooking(row), smsStatus: row.sms_sent_at ? 'sent' : 'pending' });
 }));
 
-app.get('/api/admin/bookings', adminOnly, asyncRoute(async function (_req, res) {
+app.get('/admin/bookings', adminOnly, asyncRoute(async function (_req, res) {
   const result = await pool.query("SELECT * FROM transport_bookings WHERE status='paid' ORDER BY paid_at DESC LIMIT 500");
   res.json({ bookings: result.rows.map(publicBooking) });
 }));
 
-app.post('/api/admin/bookings/:reference/resend-ticket', adminOnly, asyncRoute(async function (req, res) {
+app.post('/admin/bookings/:reference/resend-ticket', adminOnly, asyncRoute(async function (req, res) {
   const result = await pool.query("SELECT * FROM transport_bookings WHERE reference=$1 AND status='paid'", [String(req.params.reference)]);
   if (!result.rowCount) return res.status(404).json({ error: 'Paid booking not found.' });
   try {
