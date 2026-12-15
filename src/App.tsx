@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -121,7 +121,7 @@ export default function App() {
     setPendingBooking(draft);
   };
 
-  const handlePaymentComplete = (_paymentRef: string, completedBooking: Booking) => {
+  const handlePaymentComplete = (_paymentRef: string, completedBooking: Booking, smsStatus: string = 'pending') => {
     setBookings((prev) => {
       const nextBookings = [completedBooking, ...prev];
       saveBookings(nextBookings);
@@ -134,9 +134,11 @@ export default function App() {
     setPendingBooking(null);
 
     addToast(
-      'Ticket Generated & SMS Sent',
-      `Ticket ${completedBooking.ticketNumber} issued to ${completedBooking.phone}.`,
-      'success',
+      smsStatus === 'sent' ? 'Payment Verified · SMS Sent' : 'Payment Verified · SMS Pending',
+      smsStatus === 'sent'
+        ? `Ticket ${completedBooking.ticketNumber} verified and SMS sent to ${completedBooking.phone}.`
+        : `Ticket ${completedBooking.ticketNumber} was verified. SMS has not been confirmed as sent yet.`,
+      smsStatus === 'sent' ? 'success' : 'warning',
     );
 
     setPassengerName('');
@@ -144,6 +146,66 @@ export default function App() {
     setPassengerEmail('');
     setLuggageCount(1);
   };
+
+
+  // Paystack returns here only after checkout. The server independently verifies the reference.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('payment') !== 'return') return;
+
+    const reference = url.searchParams.get('reference') || url.searchParams.get('trxref');
+    url.searchParams.delete('payment');
+    url.searchParams.delete('reference');
+    url.searchParams.delete('trxref');
+    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+
+    if (!reference) {
+      addToast('Payment Not Verified', 'No Paystack reference was returned. No ticket was issued.', 'error');
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await fetch('/api/payments/verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reference }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.status !== 'success' || !data.booking) {
+          throw new Error(data.error || 'Paystack could not verify this payment.');
+        }
+        if (cancelled) return;
+        const b = data.booking;
+        const verifiedBooking: Booking = {
+          ticketNumber: b.ticketNumber,
+          name: b.name,
+          phone: b.phone,
+          email: b.email,
+          pickup: b.pickup,
+          destination: b.destination,
+          luggages: Number(b.luggages),
+          seatTier: b.seatTier,
+          amountPaid: Number(b.amountPaid),
+          uniqueCode: b.uniqueCode,
+          createdAt: b.createdAt || new Date().toLocaleString(),
+          customUploadedFile: null,
+        };
+        handlePaymentComplete(reference, verifiedBooking, data.smsStatus);
+      } catch (error) {
+        if (!cancelled) {
+          addToast(
+            'Payment Verification Failed',
+            error instanceof Error ? error.message : 'We could not verify the payment. No ticket was issued.',
+            'error',
+          );
+        }
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, []);
 
   const handleCopyCode = async () => {
     try {
@@ -652,10 +714,10 @@ export default function App() {
                       className="w-full px-4 py-3.5 rounded-2xl border border-slate-300 focus:border-[#0A1628] outline-none text-sm sm:text-base font-medium"
                     >
                       <option value={0}>0 Luggages (Handbag / Backpack only)</option>
-                      <option value={1}>1 Luggage (1 Suitcase / Bag)</option>
-                      <option value={2}>2 Luggages (2 Suitcases / Bags)</option>
-                      <option value={3}>3 Luggages (+GH₵15 Extra Cargo)</option>
-                      <option value={4}>4+ Luggages (+GH₵30 Extra Cargo)</option>
+                      <option value={1}>1 Luggage (+GH₵5)</option>
+                      <option value={2}>2 Luggages (+GH₵10)</option>
+                      <option value={3}>3 Luggages (+GH₵15)</option>
+                      <option value={4}>4 Luggages (+GH₵20)</option>
                     </select>
                   </div>
 
@@ -916,9 +978,7 @@ export default function App() {
       {/* Modals */}
       <PaystackModal
         booking={pendingBooking}
-        paystackPublicKey={settings.paystackKey}
         onClose={() => setPendingBooking(null)}
-        onPaymentComplete={handlePaymentComplete}
         onToast={addToast}
       />
 
