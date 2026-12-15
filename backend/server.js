@@ -13,11 +13,6 @@ const pool = new Pool({
   connectionTimeoutMillis: 10000
 });
 
-if (!process.env.DATABASE_URL) {
-  console.error('DATABASE_URL is required.');
-  process.exit(1);
-}
-
 app.disable('x-powered-by');
 app.use(express.json({ limit: '32kb' }));
 
@@ -232,13 +227,25 @@ app.use(function (err, _req, res, _next) {
   res.status(500).json({ error: 'An unexpected server error occurred.' });
 });
 
-async function start() {
+export { app };
+
+export async function initializeDatabase() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error('DATABASE_URL is required.');
+  }
   await pool.query('CREATE TABLE IF NOT EXISTS transport_bookings (' +
     'id BIGSERIAL PRIMARY KEY, reference TEXT NOT NULL UNIQUE, ' +
     "status TEXT NOT NULL CHECK (status IN ('pending','paid')), booking JSONB NOT NULL, " +
     "amount_pesewas INTEGER NOT NULL, currency TEXT NOT NULL DEFAULT 'GHS', " +
     'ticket_number TEXT UNIQUE, unique_code TEXT UNIQUE, paystack_transaction_id TEXT, ' +
     'created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), paid_at TIMESTAMPTZ, sms_sent_at TIMESTAMPTZ, sms_error TEXT)');
+}
+
+async function start() {
+  await initializeDatabase();
   app.listen(PORT, '0.0.0.0', function () { console.log('Freedom Groups Transport API listening on ' + PORT); });
 }
-start().catch(function (err) { console.error('Database initialisation failed:', err.message); process.exit(1); });
+
+if (!process.env.NETLIFY && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  start().catch(function (err) { console.error('Database initialisation failed:', err.message); process.exit(1); });
+}
