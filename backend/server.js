@@ -129,8 +129,8 @@ app.post('/payments/initialize', asyncRoute(async function (req, res) {
   }
 
   const baseFare = Number(process.env.STANDARD_SEAT_PRICE_GHS || 150);
-  const bagFare = Number(process.env.LUGGAGE_PRICE_PER_BAG_GHS || 5);
-  const amountGhs = Number((baseFare + luggages * bagFare).toFixed(2));
+  const luggageFee = luggages === 3 ? 15 : luggages >= 4 ? 30 : 0;
+  const amountGhs = Number((baseFare + luggageFee).toFixed(2));
   const amountPesewas = Math.round(amountGhs * 100);
   const reference = 'FGT-' + Date.now() + '-' + crypto.randomBytes(5).toString('hex');
   const booking = { name: name, phone: phone, email: email, pickup: pickup, destination: destination,
