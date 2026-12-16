@@ -4,6 +4,18 @@ import { app, initializeDatabase } from '../../backend/server.js';
 const expressHandler = serverless(app);
 
 export const handler = async (event, context) => {
+  // Health checks must remain available even when the database is unavailable.
+  // Netlify may pass either the rewritten /api/health path or the direct
+  // /.netlify/functions/api/health path to this function.
+  const requestPath = String(event.path || new URL(event.rawUrl || 'https://localhost/').pathname);
+  if (event.httpMethod === 'GET' && /(?:^|\/)health\/?$/.test(requestPath)) {
+    return {
+      statusCode: 200,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      body: JSON.stringify({ status: 'ok', service: 'freedom-groups-transport-api' })
+    };
+  }
+
   try {
     await initializeDatabase();
     return await expressHandler(event, context);
