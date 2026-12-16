@@ -27,8 +27,7 @@ function isAllowedOrigin(origin) {
     const host = url.hostname;
     // Permit this site's own Netlify branch and PR previews for safe testing.
     return url.protocol === 'https:' && (
-      host === 'secure-paystack-review--freedom-groups-transport.netlify.app' ||
-      /^deploy-preview-\d+--freedom-groups-transport\.netlify\.app$/.test(host)
+      /^[a-z0-9-]+--freedom-groups-transport\.netlify\.app$/i.test(host)
     );
   } catch {
     return false;
