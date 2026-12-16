@@ -120,7 +120,7 @@ async function sendTicketSms(row) {
   }
 }
 
-app.get('/health', function (_req, res) {
+app.get(['/health', '/api/health', '/.netlify/functions/api/health'], function (_req, res) {
   res.json({ status: 'ok', service: 'freedom-groups-transport-api' });
 });
 
