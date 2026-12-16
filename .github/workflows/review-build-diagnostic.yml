@@ -1,0 +1,24 @@
+name: Review branch build diagnostic
+
+on:
+  push:
+    branches:
+      - secure-paystack-review
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - name: Show Node and npm versions
+        run: node --version && npm --version
+      - name: Install dependencies
+        run: npm install
+      - name: Run production build
+        run: npm run build
