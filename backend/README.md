@@ -22,7 +22,7 @@ Set values in the hosting provider's private environment settings, never in GitH
 - DATABASE_URL: PostgreSQL connection string.
 - PAYSTACK_SECRET_KEY: secret key from Paystack.
 - ARKESEL_API_KEY: fresh active Arkesel API key. Rotate the key previously shared in chat.
-- ARKESEL_SENDER_ID: approved sender name that passengers should see. If your account shows a numeric registration/reference number, confirm the approved sender name with Arkesel before using it.
+- ARKESEL_SENDER_ID: Set your approved sender name in the hosting provider's private environment settings.
 - ADMIN_API_TOKEN: long random secret.
 - SITE_ORIGIN: frontend website origin.
 - ALLOWED_ORIGINS: comma-separated allowed browser origins.
