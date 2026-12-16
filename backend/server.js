@@ -92,6 +92,8 @@ async function sendTicketSms(row) {
   if (!process.env.ARKESEL_API_KEY || !process.env.ARKESEL_SENDER_ID) {
     throw new Error('Arkesel API key and approved Sender ID must be configured.');
   }
+  const recipient = phoneNumber(row.booking.phone);
+  if (!recipient) throw new Error('Passenger phone number is not valid for SMS delivery.');
   const message = [
     'FREEDOM GROUPS TRANSPORT TICKET',
     'Ticket: ' + row.ticket_number,
@@ -106,18 +108,35 @@ async function sendTicketSms(row) {
     method: 'POST',
     headers: {
       'api-key': process.env.ARKESEL_API_KEY,
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
     },
     body: JSON.stringify({
       sender: process.env.ARKESEL_SENDER_ID,
-      message: message,
-      recipients: [phoneNumber(row.booking.phone)]
+      message,
+      recipients: [recipient]
     })
   });
-  const data = await response.json().catch(function () { return {}; });
-  if (!response.ok || data.status === 'error') {
-    throw new Error('Arkesel rejected the SMS request (HTTP ' + response.status + ').');
+  const raw = await response.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw.slice(0, 200) }; }
+  const providerStatus = String(data.status || data.data?.status || '').toLowerCase();
+  const providerMessage = String(data.message || data.error || data.data?.message || '').toLowerCase();
+  const explicitlyFailed = providerStatus === 'error' || providerStatus === 'failed' ||
+    providerStatus === 'failure' || providerStatus === 'rejected' ||
+    providerMessage.includes('invalid') || providerMessage.includes('insufficient') ||
+    providerMessage.includes('unauthor') || providerMessage.includes('failed');
+  if (!response.ok || explicitlyFailed || (!providerStatus && !data.data && !data.id && !data.message_id)) {
+    console.error('Arkesel SMS request rejected:', JSON.stringify({
+      httpStatus: response.status, providerStatus: providerStatus || 'missing',
+      providerMessage: String(data.message || data.error || '').slice(0, 160)
+    }));
+    throw new Error('Arkesel did not confirm the SMS request (HTTP ' + response.status + ').');
   }
+  console.log('Arkesel accepted ticket SMS request:', JSON.stringify({
+    httpStatus: response.status, providerStatus: providerStatus || 'accepted',
+    recipientCount: 1
+  }));
 }
 
 app.get(['/health', '/api/health', '/.netlify/functions/api/health'], function (_req, res) {
