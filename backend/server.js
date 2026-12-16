@@ -129,7 +129,7 @@ app.post('/payments/initialize', asyncRoute(async function (req, res) {
   }
 
   const baseFare = Number(process.env.STANDARD_SEAT_PRICE_GHS || 150);
-  const luggageFee = luggages === 3 ? 15 : luggages >= 4 ? 30 : 0;
+  const luggageFee = Math.max(0, luggages - 1) * 10;
   const amountGhs = Number((baseFare + luggageFee).toFixed(2));
   const amountPesewas = Math.round(amountGhs * 100);
   const reference = 'FGT-' + Date.now() + '-' + crypto.randomBytes(5).toString('hex');
