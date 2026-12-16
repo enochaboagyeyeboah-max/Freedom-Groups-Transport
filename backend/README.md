@@ -1,6 +1,6 @@
 # Freedom Groups Transport API
 
-This backend is being prepared on a separate branch from the live frontend so the existing GitHub Pages website remains unchanged.
+This backend is being prepared on a separate branch from the live frontend so the existing live website remains unchanged.
 
 ## Included
 
@@ -22,7 +22,7 @@ Set values in the hosting provider's private environment settings, never in GitH
 - DATABASE_URL: PostgreSQL connection string.
 - PAYSTACK_SECRET_KEY: secret key from Paystack.
 - ARKESEL_API_KEY: fresh active Arkesel API key. Rotate the key previously shared in chat.
-- ARKESEL_SENDER_ID: approved sender NAME that passengers should see. If 61446 is only a registration/reference number, do not use it as the sender name; confirm the approved name with Arkesel.
+- ARKESEL_SENDER_ID: approved sender name that passengers should see. If your account shows a numeric registration/reference number, confirm the approved sender name with Arkesel before using it.
 - ADMIN_API_TOKEN: long random secret.
 - SITE_ORIGIN: frontend website origin.
 - ALLOWED_ORIGINS: comma-separated allowed browser origins.
@@ -44,6 +44,6 @@ Use Node.js 20 or newer and PostgreSQL. Run npm install, configure environment v
 
 The existing frontend has not yet been modified to call this API. Until the frontend integration is implemented and tested, the public website still uses its existing browser-side booking flow, and this API alone will not make bookings appear across devices.
 
-Use durable PostgreSQL for real passenger bookings. Render's free database has limits and should not be treated as permanent production storage. Review current Render costs before creating paid resources.
+Use durable PostgreSQL for real passenger bookings. Review hosting-provider costs and limits before creating paid resources.
 
 Do not enable live payments until frontend integration is complete, Paystack credentials are confirmed, the approved Arkesel sender name is known, and end-to-end tests pass.
