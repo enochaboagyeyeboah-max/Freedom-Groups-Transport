@@ -77,7 +77,7 @@ export default function App() {
   };
 
   const fareSummary = useMemo(() => {
-    const luggageFee = luggageCount === 3 ? 15 : luggageCount >= 4 ? 30 : 0;
+    const luggageFee = Math.max(0, luggageCount - 1) * 10;
     const total = STANDARD_SEAT_PRICE + luggageFee;
     const seatLabel = 'Standard Straight Seat';
     const lugNote =
@@ -714,10 +714,10 @@ export default function App() {
                       className="w-full px-4 py-3.5 rounded-2xl border border-slate-300 focus:border-[#0A1628] outline-none text-sm sm:text-base font-medium"
                     >
                       <option value={0}>0 Luggages (Handbag / Backpack only)</option>
-                      <option value={1}>1 Luggage (+GH₵5)</option>
+                      <option value={1}>1 Luggage (FREE)</option>
                       <option value={2}>2 Luggages (+GH₵10)</option>
-                      <option value={3}>3 Luggages (+GH₵15)</option>
-                      <option value={4}>4 Luggages (+GH₵20)</option>
+                      <option value={3}>3 Luggages (+GH₵20)</option>
+                      <option value={4}>4 Luggages (+GH₵30)</option>
                     </select>
                   </div>
 
