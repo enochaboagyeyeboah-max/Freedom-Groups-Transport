@@ -20,9 +20,24 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS ||
   'https://freedom-groups-transport.netlify.app')
   .split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 
+function isAllowedOrigin(origin) {
+  if (!origin || allowedOrigins.includes(origin)) return true;
+  try {
+    const url = new URL(origin);
+    const host = url.hostname;
+    // Permit this site's own Netlify branch and PR previews for safe testing.
+    return url.protocol === 'https:' && (
+      host === 'secure-paystack-review--freedom-groups-transport.netlify.app' ||
+      /^deploy-preview-\d+--freedom-groups-transport\.netlify\.app$/.test(host)
+    );
+  } catch {
+    return false;
+  }
+}
+
 app.use(cors({
   origin: function (origin, cb) {
-    if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    if (isAllowedOrigin(origin)) return cb(null, true);
     return cb(new Error('Origin not allowed by CORS'));
   },
   methods: ['GET', 'POST', 'OPTIONS'],
@@ -135,7 +150,10 @@ app.post('/payments/initialize', asyncRoute(async function (req, res) {
   const reference = 'FGT-' + Date.now() + '-' + crypto.randomBytes(5).toString('hex');
   const booking = { name: name, phone: phone, email: email, pickup: pickup, destination: destination,
     luggages: luggages, seatTier: seatTier, amountPaid: amountGhs };
-  const origin = (process.env.SITE_ORIGIN || 'https://enochaboagyeboah-max.github.io').replace(/\/$/, '');
+  const requestOrigin = req.get('origin');
+  const configuredOrigin = (process.env.SITE_ORIGIN || 'https://freedom-groups-transport.netlify.app').replace(/\/$/, '');
+  // Return to the same approved preview when checkout starts from a preview deployment.
+  const origin = requestOrigin && isAllowedOrigin(requestOrigin) ? requestOrigin.replace(/\/$/, '') : configuredOrigin;
   const callbackUrl = process.env.PAYSTACK_CALLBACK_URL || origin + '/?payment=return';
 
   const response = await fetch('https://api.paystack.co/transaction/initialize', {
