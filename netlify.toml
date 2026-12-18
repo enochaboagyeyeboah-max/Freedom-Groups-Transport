@@ -4,6 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22.12.0"
+  NPM_FLAGS = "--legacy-peer-deps"
 
 [functions]
   directory = "netlify/functions"
