@@ -104,13 +104,10 @@ async function sendTicketSms(row) {
     'Luggage: ' + row.booking.luggages,
     'Keep this SMS for boarding.'
   ].join('\n');
-  // Sender IDs are approved brand names, not numeric account identifiers.
-  // The previous dashboard value entered here was numeric; use the confirmed
-  // approved sender name if a numeric account ID was saved by mistake.
-  const configuredSender = String(process.env.ARKESEL_SENDER_ID || '').trim();
-  const sender = /^\d+$/.test(configuredSender) ? 'FG Transit' : configuredSender;
-  if (!sender || sender.length > 11) {
-    throw new Error('ARKESEL_SENDER_ID must be an approved sender name of 11 characters or fewer.');
+  // Read the approved sender name only from the environment; never hardcode it.
+  const sender = String(process.env.ARKESEL_SENDER_ID || '').trim();
+  if (!sender || /^\d+$/.test(sender) || sender.length > 11) {
+    throw new Error('ARKESEL_SENDER_ID must be the approved sender name (not a numeric account ID) and 11 characters or fewer.');
   }
   const response = await fetch('https://sms.arkesel.com/api/v2/sms/send', {
     method: 'POST',
